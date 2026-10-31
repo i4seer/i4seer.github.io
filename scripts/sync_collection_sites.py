@@ -32,6 +32,8 @@ def main():
         site=ROOT.parent/folder
         for directory in ['scripts','data','docs','assets/seer-collections']:(site/directory).mkdir(exist_ok=True,parents=True)
         shutil.copyfile(ROOT/'scripts/collection_feature.py',site/'scripts/update_collections.py')
+        shutil.copyfile(ROOT/'scripts/family_navigation.py',site/'scripts/family_navigation.py')
+        shutil.copyfile(ROOT/'assets/seer-family.css',site/'assets/seer-family.css')
         shutil.copyfile(ROOT/'assets/collection-feature.css',site/'assets/seer-collections/collections.css')
         collections=[]
         for entry in registry:

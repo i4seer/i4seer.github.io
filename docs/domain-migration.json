@@ -1,0 +1,35 @@
+{
+  "prepared_on": "2026-10-31",
+  "status": "local files prepared; owner handles deployment, hosting configuration and validation",
+  "publisher": "https://i4seer.com/",
+  "collections": {
+    "seer-worlds": "https://worlds.i4seer.com/",
+    "journey": "https://journey.i4seer.com/",
+    "seer-frights": "https://frights.i4seer.com/",
+    "seer-warns": "https://warns.i4seer.com/",
+    "seer-fairies": "https://fairies.i4seer.com/",
+    "seer-stories": "https://stories.i4seer.com/"
+  },
+  "legacy_domains": {
+    "seerworlds.com": "worlds.i4seer.com",
+    "seerfrights.com": "frights.i4seer.com",
+    "seerwarns.com": "warns.i4seer.com"
+  },
+  "changed_existing_files": {
+    "SEERWEB": 20,
+    "SEERWORLDS_WEB": 23,
+    "SEERJOURNEYS_WEB": 22,
+    "SEERFRIGHTS_WEB": 20,
+    "SEERWARNS_WEB": 89,
+    "SEERFAIRIES_WEB": 33,
+    "SEERTheSeries_WEB": 30
+  },
+  "navigation": "i4Seer Home and six collection links, same-tab navigation, mobile Collections menu",
+  "not_performed": [
+    "deployment",
+    "GitHub changes",
+    "DNS changes",
+    "redirect configuration",
+    "validation"
+  ]
+}

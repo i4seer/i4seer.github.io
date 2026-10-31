@@ -1,6 +1,6 @@
 # i4Seer · Seer Press
 
-The publisher hub at `www.i4seer.com`. Each of the six collections has its own independent website. This repository introduces the collections, author, and press resources; book catalogs and edition links live on the collection sites.
+The publisher hub at `i4seer.com`. Each of the six collections has its own independent website. This repository introduces the collections, author, and press resources; book catalogs and edition links live on the collection sites.
 
 Run `python scripts/build_site.py` to regenerate the HTML, sitemap, press background text, and legacy redirects. Run `python scripts/verify_site.py` to validate the generated output. No third-party Python packages are needed for these commands. Preview locally with `python -m http.server 8773` from this folder.
 
@@ -28,3 +28,7 @@ Verified October 22, 2026: Stories, Journey, Worlds, Frights, and Warns open the
 October 31: Fairies previews now use the updated Each-Uisge (Book 3) cover and lake illustration. To refresh just one collection, run `python scripts/refresh_series_artwork.py --series seer-fairies`, then rebuild the hub and sync collection sites as below.
 
 Run `python scripts/refresh_series_artwork.py`, `python scripts/build_site.py`, then `python scripts/sync_collection_sites.py` after updating the local series websites. The artwork refresh needs Pillow; the builders and verifiers use the standard library. The six main series illustrations and six current published covers are recorded with source and output hashes in docs/artwork-sources.json. The publisher home, directory and press room all use these assets. Shared discovery cards pair the new illustrations with a cover thumbnail; every series points to the other five. The shared palettes follow each refreshed cover theme, while Warns retains its existing theme. Verify with scripts/verify_site.py and scripts/verify_collection_sites.py. No deployment is performed.
+
+## Domain links prepared October 31, 2026
+
+This local project targets `https://i4seer.com/`. Website links, metadata and page generators use the i4seer.com collection subdomains. The publisher bar links to i4Seer Home and all six collections, with a compact Collections menu on smaller screens. Family links open in the same tab; Amazon links remain unchanged. Local CNAME files are prepared for the target addresses. Deployment, GitHub Pages settings, DNS, redirects and validation are handled by the site owner. No deployment or validation is performed by this update. Historical verification records in docs retain their original addresses and dates.

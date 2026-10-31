@@ -50,7 +50,7 @@ assert len(series)==6 and len({s['website'] for s in series})==6
 home=(ROOT/'index.html').read_text(encoding='utf-8')
 assert home.count('class="hero-cover"')==6
 assert all(s['cover'] in home and s['cover_title'] in home for s in series)
-assert {s['website'] for s in series}=={'https://seerworlds.com/','https://journey.i4seer.com/','https://seerfrights.com/','https://seerwarns.com/','https://fairies.i4seer.com/','https://stories.i4seer.com/'}
+assert {s['website'] for s in series}=={'https://worlds.i4seer.com/','https://journey.i4seer.com/','https://frights.i4seer.com/','https://warns.i4seer.com/','https://fairies.i4seer.com/','https://stories.i4seer.com/'}
 for route in ['index.html','series/index.html','press/index.html']:
     raw=(ROOT/route).read_text(encoding='utf-8')
     assert all(s['website'] in raw and s['image'] in raw for s in series)
