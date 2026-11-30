@@ -27,7 +27,7 @@
     "series": "journey",
     "kind": "art",
     "source": "C:\\SEERJOURNEYS_WEB\\assets\\hero-road.webp",
-    "asset": "images/series/journey-20261026.webp",
+    "asset": "images/series/journey-20261130.webp",
     "source_sha256": "2557f8215bd30a310b393a989a387536eca0ba36ae93e36b6389881208c9f170",
     "sha256": "2557f8215bd30a310b393a989a387536eca0ba36ae93e36b6389881208c9f170",
     "size": [
@@ -40,8 +40,8 @@
     "kind": "cover",
     "source": "C:\\SEERJOURNEYS_WEB\\assets\\covers\\book01.webp",
     "asset": "images/series/covers/journey.webp",
-    "source_sha256": "379eac11c8f3afa424aa5e36633c7427cc76fae3328cfb71ca83a3c667c659f0",
-    "sha256": "033c9ab4b2d85f228a86f76fcca2cb8b2ab1ee6f8be0beaed5389e45fb9c0a81",
+    "source_sha256": "468caa7ad4e3c0efb7d727b4577916cf7a47a4db1846518fa15ab8997270b1dd",
+    "sha256": "103ec8fc99c2d055ef10f9f9099c37cd745fc436db3638cd5312f3195c0fa13b",
     "size": [
       400,
       640
@@ -138,6 +138,30 @@
     "asset": "images/series/covers/seer-stories.webp",
     "source_sha256": "0d96b619a9d6f772eacf7d284da5dfd0a3b0e32547e2703901ac93f8977834a9",
     "sha256": "05931e98deab998e71912fa68e7afd608eb995a56b7a527db2e533ce884aa766",
+    "size": [
+      400,
+      640
+    ]
+  },
+  {
+    "series": "let-it-in",
+    "kind": "art",
+    "source": "C:\\SEERLETITIN_WEB\\assets\\scenes\\what-we-asked-for.webp",
+    "asset": "images/series/let-it-in-20261130.webp",
+    "source_sha256": "45bc7e87cf667223416e7cd3c176bb37c0d7a2ad4ca54a53da9dd90c9c7c9346",
+    "sha256": "45bc7e87cf667223416e7cd3c176bb37c0d7a2ad4ca54a53da9dd90c9c7c9346",
+    "size": [
+      1511,
+      1041
+    ]
+  },
+  {
+    "series": "let-it-in",
+    "kind": "cover",
+    "source": "C:\\SEERLETITIN_WEB\\assets\\covers\\what-we-asked-for.webp",
+    "asset": "images/series/covers/let-it-in.webp",
+    "source_sha256": "2a1dadd2c6dd3100072e7c39a4bb549594dbbec73878ff21646dbbcadb1ff1d6",
+    "sha256": "cacf1b52a6f7da9caabcbb48ebbed111a7a4ceae5930033d35d99639b5fbc404",
     "size": [
       400,
       640

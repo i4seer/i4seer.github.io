@@ -31,16 +31,16 @@
     "category": "Middle-grade adventure",
     "audience": "Ages 8+",
     "tagline": "The road did not end.",
-    "description": "At ten, Sam Calder finds a mile marker beyond the end of the map. One road leads to forgotten towns, mountain crossings, and a larger network. Sam grows up a year at a time, learning that discovery is only the beginning of responsibility.",
-    "readerHook": "For readers who love maps, grounded adventure, and a hero who grows with the story.",
+    "description": "The complete ten-book adventure follows Sam Calder from age ten to nineteen. A mile marker beyond the end of Alder’s map leads to forgotten towns, mountain crossings, and a larger network. Discovery grows into responsibility as Sam learns what it means to maintain the roads that connect a community. All ten novels are published in Kindle and paperback.",
+    "readerHook": "For readers who love maps, grounded adventure, and a hero who grows through a complete ten-book story.",
     "highlights": [
-      "Read in order",
-      "One year per book",
-      "A growing map"
+      "Complete 10-book series",
+      "All books published",
+      "Read in order"
     ],
-    "image": "/images/series/journey-20261026.webp",
+    "image": "/images/series/journey-20261130.webp",
     "website": "https://journey.i4seer.com/",
-    "cta": "Follow the Journey",
+    "cta": "Explore the complete Journey",
     "press": "/press/#journey",
     "alt": "A forest road at sunset beside a stone mile marker numbered 24",
     "width": 1600,
@@ -49,7 +49,14 @@
     "cover": "/images/series/covers/journey.webp",
     "cover_width": 400,
     "cover_height": 640,
-    "cover_title": "Mile Twenty-Four"
+    "cover_title": "Mile Twenty-Four",
+    "status": "complete",
+    "book_count": 10,
+    "publication_status": "published",
+    "series_links": {
+      "kindle": "https://www.amazon.com/dp/B0HJB3JWBH?binding=kindle_edition",
+      "paperback": "https://www.amazon.com/dp/B0HJB3JWBH?binding=paperback"
+    }
   },
   {
     "slug": "seer-frights",
@@ -154,5 +161,32 @@
     "cover_width": 400,
     "cover_height": 640,
     "cover_title": "The River Run"
+  },
+  {
+    "slug": "let-it-in",
+    "name": "Let It In",
+    "category": "Adult science fiction horror",
+    "audience": "Adult",
+    "tagline": "The school came back. One classroom did not.",
+    "description": "The companies brought jobs, better homes, and technology that made life in Alder easier. Then a school disappears, a familiar face conceals someone else, and ordinary families discover what their trust has made possible. Seven connected science fiction horror novels follow the crossing between worlds and its consequences.",
+    "readerHook": "For readers drawn to alien contact, AI-driven manipulation, and family suspense.",
+    "highlights": [
+      "Read in order",
+      "Alien contact & AI",
+      "Seven novels coming soon"
+    ],
+    "image": "/images/series/let-it-in-20261130.webp",
+    "website": "https://letitin.i4seer.com/",
+    "cta": "Explore Let It In",
+    "press": "/press/#let-it-in",
+    "alt": "An empty field where Alder High School should be, beneath a storm-dark sky, from the What We Asked For artwork",
+    "width": 1511,
+    "height": 1041,
+    "host": "letitin.i4seer.com",
+    "cover": "/images/series/covers/let-it-in.webp",
+    "cover_width": 400,
+    "cover_height": 640,
+    "cover_title": "What We Asked For",
+    "status": "forthcoming"
   }
 ]

@@ -16,7 +16,7 @@ def verify():
     total=previews=0
     for slug,folder in PROJECTS.items():
         site=ROOT.parent/folder;cfg=json.loads((site/'data/seer-collections.json').read_text(encoding='utf-8'))
-        others=[s for s in cfg['collections'] if s['slug']!=slug];assert len(others)==5
+        others=[s for s in cfg['collections'] if s['slug']!=slug];assert len(others)==len(cfg['collections'])-1
         homes=0;books=0
         for path in site.rglob('*.html'):
             if any(p.startswith('.') for p in path.relative_to(site).parts):continue
@@ -30,7 +30,7 @@ def verify():
             has_preview='sc-preview' in raw
             if has_preview or is_dir:
                 section=re.search(r'<section class="seer-discovery.*?</section>',raw,re.S)[0]
-                check=Feature();check.feed(section);assert check.cards==5,path
+                check=Feature();check.feed(section);assert check.cards==len(others),path
                 assert all(s['website'] in section and s['image'] in section for s in others),path
                 assert all(s['cover'] in section for s in others),(path,'missing refreshed cover preview')
                 current=next(s for s in cfg['collections'] if s['slug']==slug)
@@ -51,6 +51,6 @@ def verify():
         for s in cfg['collections']:
             assert hashlib.sha256((site/s['image'].lstrip('/')).read_bytes()).digest()==hashlib.sha256((ROOT/'images/series'/Path(s['image']).name).read_bytes()).digest()
             assert hashlib.sha256((site/s['cover'].lstrip('/')).read_bytes()).digest()==hashlib.sha256((ROOT/'images/series/covers'/Path(s['cover']).name).read_bytes()).digest()
-        print(folder+f': PASS; home, {books} book pages, five-card directory, footer links, image sources, sitemap.')
-    print(f'PASS: {total} HTML pages; {previews} discovery sections; six full grids; each shows exactly five other collections.')
+        print(folder+f': PASS; home, {books} book pages, {len(others)}-card directory, footer links, image sources, sitemap.')
+    print(f'PASS: {total} HTML pages; {previews} discovery sections; {len(PROJECTS)} full grids; each shows every other collection in its local registry.')
 if __name__=='__main__':verify()

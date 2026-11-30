@@ -1,6 +1,6 @@
 # i4Seer · Seer Press
 
-The publisher hub at `i4seer.com`. Each of the six collections has its own independent website. This repository introduces the collections, author, and press resources; book catalogs and edition links live on the collection sites.
+The publisher hub at `i4seer.com`. Each of the seven collections has its own independent website. This repository introduces the collections, author, and press resources; book catalogs and edition links live on the collection sites.
 
 Run `python scripts/build_site.py` to regenerate the HTML, sitemap, press background text, and legacy redirects. Run `python scripts/verify_site.py` to validate the generated output. No third-party Python packages are needed for these commands. Preview locally with `python -m http.server 8773` from this folder.
 
@@ -15,11 +15,11 @@ The site is static and already includes its generated pages. The retained GitHub
 - `docs/artwork-sources.json`: exact current hero sources and asset hashes.
 - `docs/link-verification.json`: checked domains and the Fairies live-site caveat.
 
-The home hero shows one current published cover from each of the six collections. Series illustrations and covers are exported from the latest local series websites, with content hashes on rendered asset URLs. Fonts are local EB Garamond files supplied with the book projects. Existing Plausible analytics, CNAME, hosting workflow, favicon, and security headers are retained.
+The home hero shows one current cover from each of the seven collections, including the forthcoming Let It In series. Series illustrations and covers are exported from the latest local series websites, with content hashes on rendered asset URLs. Fonts are local EB Garamond files supplied with the book projects. Existing Plausible analytics, CNAME, hosting workflow, favicon, and security headers are retained.
 
 Retired `/standalone/` and `/series/seer-fairies/` pages now redirect to Stories and Fairies. `/books/` continues to redirect to the collection directory. HTML redirects work on GitHub Pages; 301 rules are also retained in the Azure static hosting configuration. Redirect routes are excluded from the sitemap.
 
-The six independent collection sites also share an image-card discovery feature and full Other Series grids. Run `python scripts/sync_collection_sites.py` to refresh them from this publisher registry, then `python scripts/verify_collection_sites.py` to check all six. The shared templates are `scripts/collection_feature.py` and `assets/collection-feature.css`. Each independent site keeps its own copied assets, data snapshot, theme, and refresh script, so publishing a site does not require access to sibling folders.
+The six original collection sites share an image-card discovery feature and full Other Series grids. Let It In maintains its own custom discovery layout. Run `python scripts/sync_collection_sites.py` to refresh them from this publisher registry, then `python scripts/verify_collection_sites.py` to check all six. The shared templates are `scripts/collection_feature.py` and `assets/collection-feature.css`. Each independent site keeps its own copied assets, data snapshot, theme, and refresh script, so publishing a site does not require access to sibling folders.
 
 Verified October 22, 2026: Stories, Journey, Worlds, Frights, and Warns open the expected public sites. `fairies.i4seer.com` resolves but still serves a repository placeholder; the finished `C:/SEERFAIRIES_WEB` site needs its separate deployment.
 
@@ -32,3 +32,29 @@ Run `python scripts/refresh_series_artwork.py`, `python scripts/build_site.py`, 
 ## Domain links prepared October 31, 2026
 
 This local project targets `https://i4seer.com/`. Website links, metadata and page generators use the i4seer.com collection subdomains. The publisher bar links to i4Seer Home and all six collections, with a compact Collections menu on smaller screens. Family links open in the same tab; Amazon links remain unchanged. Local CNAME files are prepared for the target addresses. Deployment, GitHub Pages settings, DNS, redirects and validation are handled by the site owner. No deployment or validation is performed by this update. Historical verification records in docs retain their original addresses and dates.
+
+## November 30, 2026 — Let It In
+
+Let It In is the seventh collection in the publisher registry, with adult science
+fiction horror, seven connected novels in reading order, and all books coming soon.
+The home hero, home collection cards and jump links, series directory, press room,
+press background download, footer, and publisher bar link to
+`https://letitin.i4seer.com/`. Artwork and the numbered first cover come from
+`C:/SEERLETITIN_WEB`. Refresh only this artwork with
+`python scripts/refresh_series_artwork.py --series let-it-in`, then rebuild.
+
+The shared discovery templates accept the expanded registry when the owner next
+runs the synchronization command. The six original collection sites now also link
+to Let It In in their desktop publisher bars and mobile Collections menus. Their
+navigation snapshots live in `data/seer-family.json`, independently of the discovery
+card registry. Run each site's `scripts/family_navigation.py` to regenerate its
+publisher navigation. GitHub, deployment, and validation remain with the owner.
+
+## November 30, 2026 — Journey completed
+
+Journey is a complete ten-book series, with all ten novels published in Kindle
+and paperback as confirmed by the author. Its registry description, highlights,
+home and directory cards, press resources, and About text reflect this status.
+The hub's Journey cover thumbnail and series illustration are refreshed from the
+updated Journey website. All ten Journey website covers are refreshed from the
+book project. No other series' publication status is changed.

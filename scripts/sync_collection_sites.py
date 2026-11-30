@@ -1,5 +1,6 @@
-"""Sync the same self-contained discovery feature to all six local series websites.
+"""Sync the shared discovery feature to the six original local series websites.
 Run after updating the publisher's data/series.json or shared feature templates.
+Let It In maintains its own custom discovery layout and selected home-page cards.
 """
 from pathlib import Path
 from datetime import datetime
@@ -8,7 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 PROJECTS={'seer-worlds':'SEERWORLDS_WEB','journey':'SEERJOURNEYS_WEB','seer-frights':'SEERFRIGHTS_WEB','seer-warns':'SEERWARNS_WEB','seer-fairies':'SEERFAIRIES_WEB','seer-stories':'SEERTheSeries_WEB'}
 def main():
     registry=json.loads((ROOT/'data/series.json').read_text(encoding='utf-8'))
-    assert len(registry)==6 and {s['slug'] for s in registry}==set(PROJECTS)
+    assert len(registry)==len({s['slug'] for s in registry})
+    assert set(PROJECTS).issubset({s['slug'] for s in registry})
     backup=Path(tempfile.gettempdir())/('seer-collection-refresh-'+datetime.now().strftime('%Y%m%d-%H%M%S'))
     backups=[]
     for slug,folder in PROJECTS.items():
@@ -23,7 +25,7 @@ def main():
             count=len(re.findall(r'<div[^>]*>\s*<h([345])[^>]*>(?:Other series|More stories|More Seer|Other collections)</h\1>',footer[0]))
             assert count==1,(p,'Expected one cross-series footer',count)
             backups.append((p,backup/folder/p.relative_to(site)))
-        for rel in ['sitemap.xml','routes.json','scripts/build_site.py','scripts/update_collections.py','data/seer-collections.json','assets/seer-collections/collections.css']:
+        for rel in ['sitemap.xml','routes.json','scripts/build_site.py','scripts/update_collections.py','data/seer-collections.json','data/seer-family.json','assets/seer-collections/collections.css']:
             p=site/rel
             if p.exists():backups.append((p,backup/folder/rel))
     for original,dest in backups:
@@ -46,6 +48,8 @@ def main():
                 shutil.copyfile(ROOT/item['cover'].lstrip('/'),site/'assets/seer-collections/covers'/cover_name)
                 item['cover']='/assets/seer-collections/covers/'+cover_name
         (site/'data/seer-collections.json').write_text(json.dumps({'current':slug,'collections':collections},ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+        navigation=[{'slug':entry['slug'],'website':entry['website']} for entry in registry]
+        (site/'data/seer-family.json').write_text(json.dumps(navigation,indent=2)+'\n',encoding='utf-8',newline='\n')
         builder=site/'scripts/build_site.py'
         if builder.exists():
             text=builder.read_text(encoding='utf-8')
@@ -55,7 +59,7 @@ def main():
         note=site/'docs/collection-discovery.md'
         note.write_text('''# Shared collection discovery
 
-All six Seer Press collections share the same image-card feature. This site shows the other five collections, excluding itself. Home and individual book pages carry the compact cards; `/other-series/` provides a full grid with descriptions and audience labels. Every footer links to the other five websites and the local full grid. Existing cross-series sections are replaced.
+The Seer Press collections share a registry. This site shows every other registered collection, excluding itself. Home and individual book pages carry the compact cards; `/other-series/` provides a full grid with descriptions and audience labels. Every footer links to the other registered websites and the local full grid. Existing cross-series sections are replaced.
 
 The feature uses local assets and static HTML, with a separate namespaced stylesheet that matches this site’s palette. No carousel, remote image dependency, or JavaScript requirement. Site-specific content and maps remain intact.
 
