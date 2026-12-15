@@ -85,32 +85,6 @@
     "cover_title": "Don’t Go into the Swamp"
   },
   {
-    "slug": "seer-warns",
-    "name": "Seer Warns",
-    "category": "Adult literary horror",
-    "audience": "Adult",
-    "tagline": "You were warned.",
-    "description": "In Harmon, a stranger sits down across from ordinary people and calmly tells them the shape of what is coming. They believe the warning. They make the choice anyway. Each novel stands alone; the town, its people, and the consequences connect them.",
-    "readerHook": "For readers who want character-driven dread, small-town secrets, and difficult choices.",
-    "highlights": [
-      "Standalone novels",
-      "One shared town",
-      "Human consequences"
-    ],
-    "image": "/images/series/seer-warns-20261026.webp",
-    "website": "https://warns.i4seer.com/",
-    "cta": "Enter Harmon",
-    "press": "/press/#seer-warns",
-    "alt": "Two plates and an unfinished document on a dark kitchen table, from The Good Father cover artwork",
-    "width": 1755,
-    "height": 896,
-    "host": "warns.i4seer.com",
-    "cover": "/images/series/covers/seer-warns.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "The Good Father"
-  },
-  {
     "slug": "seer-fairies",
     "name": "Seer Fairies",
     "category": "Dark fae horror",
@@ -163,31 +137,30 @@
     "cover_title": "The River Run"
   },
   {
-    "slug": "let-it-in",
-    "name": "Let It In",
-    "category": "Adult science fiction horror",
+    "slug": "seer-warns",
+    "name": "Seer Warns",
+    "category": "Adult literary horror",
     "audience": "Adult",
-    "tagline": "The school came back. One classroom did not.",
-    "description": "The companies brought jobs, better homes, and technology that made life in Alder easier. Then a school disappears, a familiar face conceals someone else, and ordinary families discover what their trust has made possible. Seven connected science fiction horror novels follow the crossing between worlds and its consequences.",
-    "readerHook": "For readers drawn to alien contact, AI-driven manipulation, and family suspense.",
+    "tagline": "You were warned.",
+    "description": "In Harmon, a stranger sits down across from ordinary people and calmly tells them the shape of what is coming. They believe the warning. They make the choice anyway. Each novel stands alone; the town, its people, and the consequences connect them.",
+    "readerHook": "For readers who want character-driven dread, small-town secrets, and difficult choices.",
     "highlights": [
-      "Read in order",
-      "Alien contact & AI",
-      "Seven connected novels"
+      "Standalone novels",
+      "One shared town",
+      "Human consequences"
     ],
-    "image": "/images/series/let-it-in-20261130.webp",
-    "website": "https://letitin.i4seer.com/",
-    "cta": "Explore Let It In",
-    "press": "/press/#let-it-in",
-    "alt": "An empty field where Alder High School should be, beneath a storm-dark sky, from the What We Asked For artwork",
-    "width": 1511,
-    "height": 1041,
-    "host": "letitin.i4seer.com",
-    "cover": "/images/series/covers/let-it-in.webp",
+    "image": "/images/series/seer-warns-20261026.webp",
+    "website": "https://warns.i4seer.com/",
+    "cta": "Enter Harmon",
+    "press": "/press/#seer-warns",
+    "alt": "Two plates and an unfinished document on a dark kitchen table, from The Good Father cover artwork",
+    "width": 1755,
+    "height": 896,
+    "host": "warns.i4seer.com",
+    "cover": "/images/series/covers/seer-warns.webp",
     "cover_width": 400,
     "cover_height": 640,
-    "cover_title": "What We Asked For",
-    "status": "published"
+    "cover_title": "The Good Father"
   },
   {
     "slug": "seer-after-dark",
@@ -217,5 +190,32 @@
     "status": "unannounced",
     "publication_status": "unannounced",
     "book_count": 10
+  },
+  {
+    "slug": "let-it-in",
+    "name": "Let It In",
+    "category": "Adult science fiction horror",
+    "audience": "Adult",
+    "tagline": "The school came back. One classroom did not.",
+    "description": "The companies brought jobs, better homes, and technology that made life in Alder easier. Then a school disappears, a familiar face conceals someone else, and ordinary families discover what their trust has made possible. Seven connected science fiction horror novels follow the crossing between worlds and its consequences.",
+    "readerHook": "For readers drawn to alien contact, AI-driven manipulation, and family suspense.",
+    "highlights": [
+      "Read in order",
+      "Alien contact & AI",
+      "Seven connected novels"
+    ],
+    "image": "/images/series/let-it-in-20261130.webp",
+    "website": "https://letitin.i4seer.com/",
+    "cta": "Explore Let It In",
+    "press": "/press/#let-it-in",
+    "alt": "An empty field where Alder High School should be, beneath a storm-dark sky, from the What We Asked For artwork",
+    "width": 1511,
+    "height": 1041,
+    "host": "letitin.i4seer.com",
+    "cover": "/images/series/covers/let-it-in.webp",
+    "cover_width": 400,
+    "cover_height": 640,
+    "cover_title": "What We Asked For",
+    "status": "published"
   }
 ]

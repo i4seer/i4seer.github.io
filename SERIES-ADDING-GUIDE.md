@@ -22,3 +22,8 @@ The installer does not copy the publisher cover images or collection registry in
 The top all-series navigation bars remain separately maintained and will still need their own update if you want a new series named there. They are independent of the automatic collage. Full book catalogs, edition links, publication news and lore belong on the independent series sites. Keep existing bookmark redirects.
 
 The After Dark destination is the owner's confirmed `https://afterdark.i4seer.com/`. Hosting configuration, GitHub settings, DNS, deployment and live validation remain with the owner.
+
+
+## Reader order
+
+Keep the publisher registry and all desktop/mobile series menus in this owner-selected reader order: Worlds, Journey, Frights, Fairies, Stories, Warns, After Dark, Let It In. The home cover rows, series directory, publisher footer and shared collage follow the registry order.
