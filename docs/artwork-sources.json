@@ -16,8 +16,8 @@
     "kind": "cover",
     "source": "C:\\SEERWORLDS_WEB\\assets\\covers\\distance.webp",
     "asset": "images/series/covers/seer-worlds.webp",
-    "source_sha256": "41b5b535d3f8aec0adf263e407f3551def62a9c128ca4a20650f9314311cb842",
-    "sha256": "0a0017a8d638e8f5d1821be890d67c3b953d6f84d512b881e5ee134dce6385fb",
+    "source_sha256": "3de44734cb8850820b059adc152d7dddff0cc988e1cba1d0365761035d932ac4",
+    "sha256": "0704b29fe6ec409a127370d73709ee975b8316831288c75c903abe5fd6f0cd54",
     "size": [
       400,
       640
@@ -64,8 +64,8 @@
     "kind": "cover",
     "source": "C:\\SEERFRIGHTS_WEB\\images\\cover-dont-go-into-the-swamp-front-web.webp",
     "asset": "images/series/covers/seer-frights.webp",
-    "source_sha256": "6add42b7c00b5f0987ea92f803a229f3c566dc25acaba6f383babfaad84cb202",
-    "sha256": "a92698b8520c4835f46c3393719c14914b7ea1983ca55b7c80b47da4f1759120",
+    "source_sha256": "960269e2ca10dd0db83c3b8c144c3d809c95077f6e47f2beaa78708299e4af8c",
+    "sha256": "ef80c7b82106ad45070ea348123877b266cb7869dbd590e95af9bfcf3e7d6ab5",
     "size": [
       400,
       640
@@ -88,8 +88,8 @@
     "kind": "cover",
     "source": "C:\\SEERWARNS_WEB\\images\\web\\cover-the-good-father-front.webp",
     "asset": "images/series/covers/seer-warns.webp",
-    "source_sha256": "c28d0b825b5b27ef70ffac3c5ec8af2e3c5b304fa6928e17ff3510209446d44d",
-    "sha256": "27cee7fb82319622f63f64fb21ab3b9166e372e99a3a596944e361e559cee5b5",
+    "source_sha256": "9d40e1f849147202e52a0fc4d526f7c3cd1f87b081f02b62dd6d61a67d148150",
+    "sha256": "8c6ea8a268d498d4508f71c419cb1ca3dfcc013f2d4c84a4441dce6cd49ecc46",
     "size": [
       400,
       640
@@ -112,11 +112,11 @@
     "kind": "cover",
     "source": "C:\\SEERFAIRIES_WEB\\assets\\covers\\the-each-uisge.webp",
     "asset": "images/series/covers/seer-fairies.webp",
-    "source_sha256": "6136794450456520af7569179ee9843e111c3b211e297c034f91d2b757951172",
-    "sha256": "c198504bc3657ebe6dc4f6bee5963e25e8be16609399f2cd5e19cf836384be10",
+    "source_sha256": "3a63b6cad91a73cc89b3c984915f56aa3d6fcbf0e73024a8f0e64ca31d3a0a83",
+    "sha256": "71fd412f34869bbf1727199b43b45eab65ce3fdb70b1b84397913ba7339eb854",
     "size": [
       400,
-      617
+      640
     ]
   },
   {
@@ -136,8 +136,8 @@
     "kind": "cover",
     "source": "C:\\SEERTheSeries_WEB\\assets\\covers\\the-river-run.webp",
     "asset": "images/series/covers/seer-stories.webp",
-    "source_sha256": "0d96b619a9d6f772eacf7d284da5dfd0a3b0e32547e2703901ac93f8977834a9",
-    "sha256": "05931e98deab998e71912fa68e7afd608eb995a56b7a527db2e533ce884aa766",
+    "source_sha256": "e0a7d9e2370bacdd493c5e56206134f754a8615bf40ba2c2ae4a9d457f059f64",
+    "sha256": "83b79be2e10601f0223dbfe7c174c87ae2df2749c3e2445a55de3864d2c7ac31",
     "size": [
       400,
       640
@@ -160,8 +160,8 @@
     "kind": "cover",
     "source": "C:\\SEERLETITIN_WEB\\assets\\covers\\what-we-asked-for.webp",
     "asset": "images/series/covers/let-it-in.webp",
-    "source_sha256": "2a1dadd2c6dd3100072e7c39a4bb549594dbbec73878ff21646dbbcadb1ff1d6",
-    "sha256": "cacf1b52a6f7da9caabcbb48ebbed111a7a4ceae5930033d35d99639b5fbc404",
+    "source_sha256": "7ad315318463e5822f5c0f30739eaae3a602ac8a9ac1e603022d8e65091cac5f",
+    "sha256": "846c35877a24d5bad4302098befd0c104da4357951db92217992d6d47925e4fd",
     "size": [
       400,
       640

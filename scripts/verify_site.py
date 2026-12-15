@@ -46,11 +46,11 @@ for asset in json.loads((ROOT/'docs/artwork-sources.json').read_text()):
     if hashlib.sha256((ROOT/asset['asset']).read_bytes()).hexdigest()!=asset['sha256']:ERRORS.append('Art mismatch: '+asset['series'])
     if hashlib.sha256(Path(asset['source']).read_bytes()).hexdigest()!=asset['source_sha256']:ERRORS.append('Source artwork changed: '+asset['series'])
 series=json.loads((ROOT/'data/series.json').read_text(encoding='utf-8'))
-assert len(series)==8 and len({s['website'] for s in series})==8
+assert series and len(series)==len({s['website'] for s in series})==len({s['slug'] for s in series})
 home=(ROOT/'index.html').read_text(encoding='utf-8')
 assert home.count('class="hero-cover"')==len(series)
 assert all(s['cover'] in home and s['cover_title'] in home for s in series)
-assert {s['website'] for s in series}=={'https://worlds.i4seer.com/','https://journey.i4seer.com/','https://frights.i4seer.com/','https://warns.i4seer.com/','https://fairies.i4seer.com/','https://stories.i4seer.com/','https://letitin.i4seer.com/','https://afterdark.i4seer.com/'}
+assert all(s['website']=='https://'+s['host']+'/' for s in series)
 for route in ['index.html','series/index.html','press/index.html']:
     raw=(ROOT/route).read_text(encoding='utf-8')
     assert all(s['website'] in raw and s['image'] in raw for s in series)
@@ -61,3 +61,11 @@ for url in re.findall(r"url\(['\"]?([^)'\"]+)",css):
 assert len(docs)==13
 if ERRORS:print('\n'.join(ERRORS));sys.exit(1)
 print(f'PASS: {len(docs)} pages/redirects, {refs} local links and assets, {len(series)} series, {len(series)*2} current artwork exports, unique IDs, valid nesting, metadata and CSS assets.')
+
+# The shared image exports grow automatically with the publisher registry.
+collage=json.loads((ROOT/'docs/collection-collage.json').read_text(encoding='utf-8'))
+assert collage['collections']==len(series)
+for asset in collage['assets']:
+    assert hashlib.sha256((ROOT/asset['asset']).read_bytes()).hexdigest()==asset['sha256']
+    assert [item['slug'] for item in asset['covers']]==[item['slug'] for item in series]
+print('PASS: shared cover collages match the complete publisher registry.')

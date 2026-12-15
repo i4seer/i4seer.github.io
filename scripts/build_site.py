@@ -2,6 +2,8 @@
 from pathlib import Path
 import hashlib,html,json,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
+from build_collection_collage import build_collages
+build_collages(ROOT)
 SERIES=json.loads((ROOT/'data/series.json').read_text(encoding='utf-8'))
 BASE='https://i4seer.com';ROUTES=[]
 SERIES_NAMES=', '.join(s['name'] for s in SERIES[:-1])+', and '+SERIES[-1]['name']

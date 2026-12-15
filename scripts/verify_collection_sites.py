@@ -1,56 +1,99 @@
-"""Verify the shared feature across all six local collection websites."""
+"""Verify central collage links, redirects, footer links and portable site builds."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import hashlib,json,re,sys,xml.etree.ElementTree as ET
+import hashlib
+import json
+import os
+import re
+import xml.etree.ElementTree as ET
 from sync_collection_sites import PROJECTS
-ROOT=Path(__file__).resolve().parents[1]
-class Feature(HTMLParser):
-    def __init__(self):super().__init__();self.cards=0;self.images=[];self.titles=[];self.ids=[]
-    def handle_starttag(self,tag,attrs):
-        a=dict(attrs)
-        if tag=='article' and 'sc-card' in a.get('class','').split():self.cards+=1
-        if tag=='img':self.images.append(a)
-        if a.get('id'):self.ids.append(a['id'])
+
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTORY = 'https://i4seer.com/series/'
+IMAGE = 'https://i4seer.com/images/series/collections-collage.webp'
+PHONE = 'https://i4seer.com/images/series/collections-collage-mobile.webp'
+
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+        self.links = []
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get('id'):
+            self.ids.append(attrs['id'])
+        if tag == 'a':
+            self.links.append(attrs)
+        if tag == 'img':
+            self.images.append(attrs)
+
+
 def verify():
-    total=previews=0
-    for slug,folder in PROJECTS.items():
-        site=ROOT.parent/folder;cfg=json.loads((site/'data/seer-collections.json').read_text(encoding='utf-8'))
-        others=[s for s in cfg['collections'] if s['slug']!=slug];assert len(others)==len(cfg['collections'])-1
-        homes=0;books=0
-        for path in site.rglob('*.html'):
-            if any(p.startswith('.') for p in path.relative_to(site).parts):continue
-            total+=1;raw=path.read_text(encoding='utf-8');rel=path.relative_to(site).parts
-            parsed=Feature();parsed.feed(raw);assert len(parsed.ids)==len(set(parsed.ids)),path
-            assert raw.count('data-seer-collections')==1,path
-            is_book=len(rel)==3 and rel[0]=='books'
-            is_home=path==site/'index.html';is_dir=rel==('other-series','index.html')
-            assert raw.count('sc-preview')<=1,(path,'duplicate preview')
-            if is_home or is_book:assert raw.count('sc-preview')==1,(path,'missing preview')
-            has_preview='sc-preview' in raw
-            if has_preview or is_dir:
-                section=re.search(r'<section class="seer-discovery.*?</section>',raw,re.S)[0]
-                check=Feature();check.feed(section);assert check.cards==len(others),path
-                assert all(s['website'] in section and s['image'] in section for s in others),path
-                assert all(s['cover'] in section for s in others),(path,'missing refreshed cover preview')
-                current=next(s for s in cfg['collections'] if s['slug']==slug)
-                assert 'href="'+current['website']+'"' not in section,path
-                for image in check.images:
-                    assert all(image.get(key) for key in ['width','height','alt']),path
-                    asset=site/urlsplit(image['src']).path.lstrip('/');assert asset.exists(),asset
-                if is_home:homes+=1
-                if is_book:books+=1
-                if not is_dir:previews+=1
-            footer=re.search(r'<div class="sc-footer-links">.*?</div>',raw,re.S)
-            if '<footer' in raw:
-                assert footer and all(s['website'] in footer[0] for s in others),path
-                assert 'href="/other-series/"' in footer[0],path
-        tree=ET.fromstring((site/'sitemap.xml').read_text(encoding='utf-8'))
-        entries=[n.text for n in tree.iter() if n.tag.endswith('loc') and n.text and n.text.rstrip('/').endswith('/other-series')]
-        assert entries==['https://'+(site/'CNAME').read_text().strip()+'/other-series/'],(site,entries)
-        for s in cfg['collections']:
-            assert hashlib.sha256((site/s['image'].lstrip('/')).read_bytes()).digest()==hashlib.sha256((ROOT/'images/series'/Path(s['image']).name).read_bytes()).digest()
-            assert hashlib.sha256((site/s['cover'].lstrip('/')).read_bytes()).digest()==hashlib.sha256((ROOT/'images/series/covers'/Path(s['cover']).name).read_bytes()).digest()
-        print(folder+f': PASS; home, {books} book pages, {len(others)}-card directory, footer links, image sources, sitemap.')
-    print(f'PASS: {total} HTML pages; {previews} discovery sections; {len(PROJECTS)} full grids; each shows every other collection in its local registry.')
-if __name__=='__main__':verify()
+    total = previews = footers = 0
+    for slug, folder in PROJECTS.items():
+        root = ROOT.parent / folder
+        config = json.loads((root / 'data/seer-discovery.json').read_text(encoding='utf-8'))
+        assert config['current'] == slug
+        assert (root / 'assets/seer-collections/collections.css').read_bytes() == (ROOT / 'assets/collection-feature.css').read_bytes()
+        count = 0
+        for directory, folders, names in os.walk(root):
+            folders[:] = [name for name in folders if not name.startswith('.') and name not in {'__pycache__', 'node_modules'}]
+            for name in names:
+                if not name.endswith('.html'):
+                    continue
+                path = Path(directory) / name
+                raw = path.read_text(encoding='utf-8')
+                total += 1
+                parsed = Document()
+                parsed.feed(raw)
+                assert len(parsed.ids) == len(set(parsed.ids)), path
+                relative = path.relative_to(root).as_posix()
+                if relative == 'other-series/index.html':
+                    assert 'http-equiv="refresh"' in raw and DIRECTORY in raw and 'noindex,follow' in raw, path
+                    assert 'sc-card' not in raw, path
+                    continue
+                if not re.search(r'<header\b[^>]*class=["\'][^"\']*(?:site-header|masthead)', raw):
+                    continue
+                is_book = relative.startswith('books/') and relative.count('/') >= 2 and relative.endswith('/index.html')
+                expected = relative == 'index.html' or is_book or config.get('placement') == 'all'
+                if expected:
+                    assert raw.count('class="seer-discovery sc-collage') == 1, path
+                assert raw.count('class="seer-discovery sc-collage') <= 1, path
+                if 'class="seer-discovery sc-collage' in raw:
+                    section = re.search(r'<section\b[^>]*class="seer-discovery sc-collage[^"]*"[^>]*>.*?</section>', raw, re.S)[0]
+                    parsed_section = Document()
+                    parsed_section.feed(section)
+                    assert len(parsed_section.images) == 1 and parsed_section.images[0]['src'] == IMAGE, path
+                    assert PHONE in section and all(item['href'] == DIRECTORY for item in parsed_section.links), path
+                    assert all('target' not in item for item in parsed_section.links), path
+                    assert 'sc-card' not in section and 'collections. Many' not in section, path
+                    assert '?v=' not in section, path
+                    count += 1
+                footer = re.search(r'<footer\b.*?</footer>', raw, re.S)
+                if footer:
+                    assert DIRECTORY in footer[0], path
+                    targets = re.findall(r'href=["\']([^"\']+)', footer[0])
+                    assert not [url for url in targets if re.match(r'https://[^/]+\.i4seer\.com/', url)], (path, 'Copied sibling footer list')
+                    footers += 1
+                assert 'sc-preview' not in raw and 'sc-directory' not in raw, path
+        sitemap = root / 'sitemap.xml'
+        if sitemap.exists():
+            tree = ET.fromstring(sitemap.read_text(encoding='utf-8'))
+            assert not [node.text for node in tree.iter() if node.tag.endswith('loc') and urlsplit(node.text or '').path.rstrip('/') == '/other-series'], root
+        previews += count
+        print(f'{folder}: PASS; {count} shared collages, central footer links and directory redirect.')
+    collage = json.loads((ROOT / 'docs/collection-collage.json').read_text(encoding='utf-8'))
+    series = json.loads((ROOT / 'data/series.json').read_text(encoding='utf-8'))
+    assert collage['collections'] == len(series)
+    for asset in collage['assets']:
+        assert hashlib.sha256((ROOT / asset['asset']).read_bytes()).hexdigest() == asset['sha256']
+        assert [record['slug'] for record in asset['covers']] == [item['slug'] for item in series]
+    print(f'PASS: {total} series HTML pages, {previews} shared collages, {footers} footer links, {len(PROJECTS)} directory redirects and two publisher-hosted image exports.')
+
+
+if __name__ == '__main__':
+    verify()
