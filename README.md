@@ -15,7 +15,7 @@ The site is static and already includes its generated pages. The retained GitHub
 - `docs/artwork-sources.json`: exact current hero sources and asset hashes.
 - `docs/link-verification.json`: checked domains and the Fairies live-site caveat.
 
-The home hero shows one current cover from each of the seven collections, including the forthcoming Let It In series. Series illustrations and covers are exported from the latest local series websites, with content hashes on rendered asset URLs. Fonts are local EB Garamond files supplied with the book projects. Existing Plausible analytics, CNAME, hosting workflow, favicon, and security headers are retained.
+The home hero shows one current cover from each of the eight collections, including Seer After Dark. After Dark publication details remain unannounced. Series illustrations and covers are exported from the latest local series websites, with content hashes on rendered asset URLs. Fonts are local EB Garamond files supplied with the book projects. Existing Plausible analytics, CNAME, hosting workflow, favicon, and security headers are retained.
 
 Retired `/standalone/` and `/series/seer-fairies/` pages now redirect to Stories and Fairies. `/books/` continues to redirect to the collection directory. HTML redirects work on GitHub Pages; 301 rules are also retained in the Azure static hosting configuration. Redirect routes are excluded from the sitemap.
 
@@ -58,3 +58,24 @@ home and directory cards, press resources, and About text reflect this status.
 The hub's Journey cover thumbnail and series illustration are refreshed from the
 updated Journey website. All ten Journey website covers are refreshed from the
 book project. No other series' publication status is changed.
+
+
+## December 15, 2026 — Seer After Dark
+
+Seer After Dark is the eighth collection. Its owner-confirmed destination is
+`https://afterdark.i4seer.com/`. The home cover showcase and jump links, home
+cards, series directory, press artwork and download, publisher background,
+About copy, shared footer and desktop/mobile publisher navigation include it.
+It remains grouped with the adult collections in the home cover showcase.
+
+The cover and background come from The Dogman in `C:/SEERAFTERDARK_WEB`.
+Refresh just these assets with
+`python scripts/refresh_series_artwork.py --series seer-after-dark`, then run
+`python scripts/build_site.py`. No publication dates, ISBNs or sales links
+have been invented; the card says publication details are to be announced.
+
+This update changes the publisher hub only. The sibling series sites and
+After Dark hosting files are unchanged. No Git operations, DNS changes,
+GitHub changes or deployment were performed. The configured link is the
+owner's intended domain; live hosting validation remains with the owner.
+See `docs/after-dark-integration.json` for local checks and artwork records.

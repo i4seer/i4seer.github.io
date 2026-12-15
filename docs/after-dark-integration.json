@@ -1,0 +1,86 @@
+{
+  "prepared_on": "2026-12-15",
+  "series": "Seer After Dark",
+  "website": "https://afterdark.i4seer.com/",
+  "domain_source": "Explicitly confirmed by the owner in this conversation; not a live-hosting check.",
+  "changes": [
+    "Home cover showcase and series card",
+    "Home series jump link",
+    "Series directory",
+    "Press card and artwork download",
+    "Publisher background download",
+    "About copy and page metadata",
+    "Shared footer",
+    "Desktop and mobile publisher navigation",
+    "Artwork refresh and generation scripts"
+  ],
+  "artwork_sources": [
+    {
+      "series": "seer-after-dark",
+      "kind": "art",
+      "source": "C:\\SEERAFTERDARK_WEB\\assets\\scenes\\the-dogman.webp",
+      "asset": "images/series/seer-after-dark-20261215.webp",
+      "source_sha256": "caecf94ab45ae1661665415092ab96e29bc8da922689032dab4eb1fb3edbced9",
+      "sha256": "caecf94ab45ae1661665415092ab96e29bc8da922689032dab4eb1fb3edbced9",
+      "size": [
+        1800,
+        1322
+      ]
+    },
+    {
+      "series": "seer-after-dark",
+      "kind": "cover",
+      "source": "C:\\SEERAFTERDARK_WEB\\assets\\covers\\the-dogman.webp",
+      "asset": "images/series/covers/seer-after-dark.webp",
+      "source_sha256": "c056670264c53c530219ba96b699b05100e09c1227c8fbfa7b40d59f4e37dde2",
+      "sha256": "52657cc43b0f9f023de0b81eb3c36eb62a99dbf8bb71deb40b58394df1f16d40",
+      "size": [
+        400,
+        640
+      ]
+    }
+  ],
+  "local_checks": {
+    "targeted_integration": "passed",
+    "full_hub_verifier": "No new failures; baseline source-art differences remain for six other series.",
+    "existing_source_art_differences": [
+      "Source artwork changed: let-it-in",
+      "Source artwork changed: seer-fairies",
+      "Source artwork changed: seer-frights",
+      "Source artwork changed: seer-stories",
+      "Source artwork changed: seer-warns",
+      "Source artwork changed: seer-worlds"
+    ],
+    "browser": "Passed: desktop home showcase has three young-reader covers and five adult covers; new card artwork loads; mobile Collections menu contains After Dark; phone widths 390 and 320 show no horizontal overflow; directory destination matches the owner-confirmed HTTPS URL."
+  },
+  "not_performed": [
+    "Git operations",
+    "deployment",
+    "DNS or GitHub changes",
+    "changes to sibling series websites",
+    "live destination validation"
+  ],
+  "changed_existing_files": [
+    "404.html",
+    "index.html",
+    "README.md",
+    "SERIES-ADDING-GUIDE.md",
+    "style.css",
+    "about/index.html",
+    "affiliate-disclosure/index.html",
+    "assets/seer-family.css",
+    "cookie-policy/index.html",
+    "data/series.json",
+    "do-not-sell/index.html",
+    "docs/artwork-sources.json",
+    "press/index.html",
+    "press/seer-press-background.txt",
+    "privacy/index.html",
+    "scripts/build_site.py",
+    "scripts/family_navigation.py",
+    "scripts/refresh_series_artwork.py",
+    "scripts/verify_site.py",
+    "series/index.html",
+    "terms/index.html"
+  ]
+}

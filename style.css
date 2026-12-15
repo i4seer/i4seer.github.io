@@ -10,11 +10,15 @@
 .hero-mark.hero-collections{max-width:440px;width:100%;margin:0 auto}.hero-cover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}.hero-cover{text-decoration:none;min-width:0;transition:transform .18s}.hero-cover:hover{transform:translateY(-5px)}.hero-cover img{width:100%;height:auto;aspect-ratio:5/8;object-fit:contain;filter:drop-shadow(4px 7px 5px #0006)}.hero-cover span{display:block;text-align:center;color:#f0dfbf;font:600 .56rem/1.6 var(--sans);margin-top:10px}.hero-mark.hero-collections figcaption{margin:23px 0 0;line-height:1.6;color:#b3c5cc}.hero-cover:focus-visible{outline:3px solid #e8c58b;outline-offset:5px}
 @media(max-width:820px){.hero-mark.hero-collections{order:0;max-width:430px;margin:34px auto 0}.publisher-hero{gap:10px}.hero-cover-grid{gap:20px}.hero-mark.hero-collections figcaption{margin-top:22px}}@media(max-width:560px){.hero-mark.hero-collections{max-width:330px}.hero-cover-grid{gap:18px 16px}.hero-cover span{font-size:.56rem}.hero-mark.hero-collections figcaption{font-size:.55rem;margin-top:20px}}@media(prefers-reduced-motion:reduce){.hero-cover{transition:none}}
 
-/* Keep Worlds, Journey and Frights above Warns, Fairies, Stories and Let It In. */
+/* Keep Worlds, Journey and Frights above the five adult collections. */
 .hero-cover-grid{display:grid;grid-template-columns:1fr;gap:22px}
 .hero-cover-row{display:flex;justify-content:center;gap:16px}
-.hero-cover{flex:0 0 calc(25% - 12px)}
+.hero-mark.hero-collections{max-width:520px}
+.hero-cover{flex:0 0 calc(20% - 12.8px)}
 .hero-cover span{font-size:.875rem;line-height:1.4}
 .hero-mark.hero-collections figcaption{font-size:.8rem;letter-spacing:.08em}
 .series-status{align-self:flex-start;display:inline-block;margin:0 0 14px;padding:4px 10px;border:1px solid #9d692a80;background:#fff5e7;color:#765020;font:700 .875rem/1.5 var(--sans);letter-spacing:.025em}
 .series-let-it-in .series-visual img{object-position:65% 65%}
+.series-seer-after-dark .series-visual img{object-position:60% 65%}
+@media(max-width:760px){.hero-mark.hero-collections{max-width:430px}.hero-cover-row{flex-wrap:wrap;row-gap:20px}.hero-cover{flex-basis:calc(33.333% - 11px)}}
+@media(max-width:560px){.hero-mark.hero-collections{max-width:330px}}

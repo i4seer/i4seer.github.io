@@ -188,5 +188,34 @@
     "cover_height": 640,
     "cover_title": "What We Asked For",
     "status": "published"
+  },
+  {
+    "slug": "seer-after-dark",
+    "name": "Seer After Dark",
+    "category": "Adult supernatural & psychological horror",
+    "audience": "Adult",
+    "tagline": "Every legend started somewhere.",
+    "description": "A missing boy whistles from the woods. A vanished father speaks over a ship’s radio. Familiar places turn dangerous in ten standalone adult horror novels, each told by a witness. An older woman quietly preserves their accounts, and a separate Behind the Legend essay explores the history behind each story.",
+    "readerHook": "For readers drawn to unsettling legends, ordinary witnesses, and the histories behind the fiction.",
+    "highlights": [
+      "Standalone adult horror",
+      "Read in any order",
+      "Behind the Legend essays"
+    ],
+    "image": "/images/series/seer-after-dark-20261215.webp",
+    "website": "https://afterdark.i4seer.com/",
+    "cta": "Explore Seer After Dark",
+    "press": "/press/#seer-after-dark",
+    "alt": "An orchard gate stands open beneath autumn trees at dusk, from The Dogman cover artwork",
+    "width": 1800,
+    "height": 1322,
+    "host": "afterdark.i4seer.com",
+    "cover": "/images/series/covers/seer-after-dark.webp",
+    "cover_width": 400,
+    "cover_height": 640,
+    "cover_title": "The Dogman",
+    "status": "unannounced",
+    "publication_status": "unannounced",
+    "book_count": 10
   }
 ]

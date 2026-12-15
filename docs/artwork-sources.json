@@ -166,5 +166,29 @@
       400,
       640
     ]
+  },
+  {
+    "series": "seer-after-dark",
+    "kind": "art",
+    "source": "C:\\SEERAFTERDARK_WEB\\assets\\scenes\\the-dogman.webp",
+    "asset": "images/series/seer-after-dark-20261215.webp",
+    "source_sha256": "caecf94ab45ae1661665415092ab96e29bc8da922689032dab4eb1fb3edbced9",
+    "sha256": "caecf94ab45ae1661665415092ab96e29bc8da922689032dab4eb1fb3edbced9",
+    "size": [
+      1800,
+      1322
+    ]
+  },
+  {
+    "series": "seer-after-dark",
+    "kind": "cover",
+    "source": "C:\\SEERAFTERDARK_WEB\\assets\\covers\\the-dogman.webp",
+    "asset": "images/series/covers/seer-after-dark.webp",
+    "source_sha256": "c056670264c53c530219ba96b699b05100e09c1227c8fbfa7b40d59f4e37dde2",
+    "sha256": "52657cc43b0f9f023de0b81eb3c36eb62a99dbf8bb71deb40b58394df1f16d40",
+    "size": [
+      400,
+      640
+    ]
   }
 ]

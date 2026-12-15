@@ -14,6 +14,7 @@ SOURCES={
  'seer-fairies':('SEERFAIRIES_WEB','assets/scenes/the-each-uisge.webp','assets/covers/the-each-uisge.webp','The Each-Uisge','A black water horse stands in a mountain lake above a submerged church, from The Each-Uisge artwork'),
  'seer-stories':('SEERTheSeries_WEB','assets/hero-river.webp','assets/covers/the-river-run.webp','The River Run','A river runner in a wooden boat at a copper sunset, from The River Run cover artwork'),
  'let-it-in':('SEERLETITIN_WEB','assets/scenes/what-we-asked-for.webp','assets/covers/what-we-asked-for.webp','What We Asked For','An empty field where Alder High School should be, beneath a storm-dark sky, from the What We Asked For artwork'),
+ 'seer-after-dark':('SEERAFTERDARK_WEB','assets/scenes/the-dogman.webp','assets/covers/the-dogman.webp','The Dogman','An orchard gate stands open beneath autumn trees at dusk, from The Dogman cover artwork'),
 }
 def refresh(selected=None):
     path=ROOT/'data/series.json';registry=json.loads(path.read_text(encoding='utf-8'));records=[]
@@ -23,9 +24,13 @@ def refresh(selected=None):
             records.extend(r for r in previous if r['series']==entry['slug'])
             continue
         slug=entry['slug'];folder,art,cover,title,alt=SOURCES[slug];site=ROOT.parent/folder
-        assert entry['host']==(site/'CNAME').read_text().strip()
+        if (site/'CNAME').exists():
+            assert entry['host']==(site/'CNAME').read_text().strip()
+        else:
+            # The owner confirmed this new site's target domain before hosting setup.
+            assert slug=='seer-after-dark' and entry['host']=='afterdark.i4seer.com',site
         for kind,source in [('art',art),('cover',cover)]:
-            art_date={'seer-fairies':'20261031','let-it-in':'20261130','journey':'20261130'}.get(slug,'20261026')
+            art_date={'seer-fairies':'20261031','let-it-in':'20261130','journey':'20261130','seer-after-dark':'20261215'}.get(slug,'20261026')
             target=ROOT/'images/series'/(f'{slug}-{art_date}.webp' if kind=='art' else f'covers/{slug}.webp')
             target.parent.mkdir(parents=True,exist_ok=True)
             if kind=='cover':

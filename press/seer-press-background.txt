@@ -1,6 +1,6 @@
 SEER PRESS
 
-Seer Press is the independent publishing imprint of Institute for Seer LLC. Its original fiction spans fantasy, adventure, dark folklore, science fiction horror, mystery, and suspense. Written by B. Carter, its collections include Seer Worlds, Journey, Seer Frights, Seer Warns, Seer Fairies, Seer Stories, and Let It In. Each has a dedicated website with current books, publication news, and available editions.
+Seer Press is the independent publishing imprint of Institute for Seer LLC. Its original fiction spans fantasy, adventure, dark folklore, supernatural and psychological horror, science fiction horror, mystery, and suspense. Written by B. Carter, its collections include Seer Worlds, Journey, Seer Frights, Seer Warns, Seer Fairies, Seer Stories, Let It In, and Seer After Dark. Each has a dedicated website with current books, publication news, and available editions.
 
 B. CARTER
 
@@ -18,3 +18,4 @@ Seer Warns: https://warns.i4seer.com/
 Seer Fairies: https://fairies.i4seer.com/
 Seer Stories: https://stories.i4seer.com/
 Let It In: https://letitin.i4seer.com/
+Seer After Dark: https://afterdark.i4seer.com/
