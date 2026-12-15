@@ -66,7 +66,7 @@ Seer After Dark is the eighth collection. Its owner-confirmed destination is
 `https://afterdark.i4seer.com/`. The home cover showcase and jump links, home
 cards, series directory, press artwork and download, publisher background,
 About copy, shared footer and desktop/mobile publisher navigation include it.
-It remains grouped with the adult collections in the home cover showcase.
+The eight home cover previews are arranged in two rows of four, following the registry order.
 
 The cover and background come from The Dogman in `C:/SEERAFTERDARK_WEB`.
 Refresh just these assets with

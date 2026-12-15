@@ -42,9 +42,7 @@ BOILERPLATE=f'Seer Press is the independent publishing imprint of Institute for 
 BIO='B. Carter writes fiction full of wonder, big questions, and just enough answers to keep the pages turning. The Seer Press catalog includes fantasy, adventure, dark folklore, science fiction horror, mystery, and suspense.'
 
 def cover_showcase():
-    first_row={'seer-worlds','journey','seer-frights'}
-    groups=([entry for entry in SERIES if entry['slug'] in first_row],
-            [entry for entry in SERIES if entry['slug'] not in first_row])
+    groups=[SERIES[start:start+4] for start in range(0,len(SERIES),4)]
     rows=[]
     for entries in groups:
         cards=''.join(f'<a class="hero-cover" href="{entry["website"]}"  aria-label="Explore {e(entry["name"])}"><img src="{version(entry["cover"])}" width="{entry["cover_width"]}" height="{entry["cover_height"]}" alt="{e(entry["cover_title"])} — {e(entry["name"])}" decoding="async"><span>{e(entry["name"])}</span></a>' for entry in entries)
