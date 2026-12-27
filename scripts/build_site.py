@@ -34,7 +34,7 @@ def version(path):
 
 
 def brand():
-    return f'<a class="brand" href="/" aria-label="Seer Press home"><img src="{version("/images/seer-press-wordmark.webp")}" width="500" height="103" alt="Seer Press"></a>'
+    return f'<a class="brand" href="/" aria-label="Seer Press home"><img src="{version("/images/seer-press-lockup.png")}" width="500" height="103" alt="Seer Press"></a>'
 
 
 def header(active):
@@ -56,12 +56,12 @@ def page(route,title,description,content,active='',extra_class='',noindex=False)
     canonical = BASE+route
     social = BASE+version('/images/series/collections-collage.webp')
     schema = {'@context':'https://schema.org','@type':'Organization','name':'Seer Press','legalName':'Institute for Seer LLC',
-              'url':BASE+'/','logo':BASE+version('/images/seer-press-wordmark.webp'),'email':'press@i4seer.com'}
+              'url':BASE+'/','logo':BASE+version('/images/seer-press-lockup.png'),'email':'press@i4seer.com'}
     structured = '<script type="application/ld+json">'+json.dumps(schema)+'</script>' if route=='/' else ''
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} – i4Seer · Seer Press</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#15211f"><meta name="robots" content="{'noindex,follow' if noindex else 'index,follow'}"><link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Seer Press"><meta property="og:title" content="{e(title)} – Seer Press"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{e(social)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{version('/images/seer-press-eye.webp')}" type="image/webp"><link rel="alternate icon" href="/favicon.ico"><link rel="stylesheet" href="{version('/style.css')}">{structured}
+<link rel="icon" href="{version('/favicon-32x32.png')}" type="image/png" sizes="32x32"><link rel="alternate icon" href="{version('/favicon.ico')}"><link rel="stylesheet" href="{version('/style.css')}">{structured}
 <script defer data-domain="i4seer.com" src="https://plausible.io/js/script.js"></script><script defer src="{version('/site.js')}"></script></head><body><a class="skip" href="#main">Skip to content</a>{header(active)}<main id="main" class="{extra_class}">{content}</main>{footer()}</body></html>\n'''
     save(ROOT/'404.html' if route=='/404.html' else ROOT/route.strip('/')/'index.html',document)
     if not noindex:
