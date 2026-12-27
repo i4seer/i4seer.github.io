@@ -12,18 +12,26 @@
       "One rule per world",
       "A connected mystery"
     ],
-    "image": "/images/series/seer-worlds-20261026.webp",
+    "image": "/images/series/art/seer-worlds.webp",
     "website": "https://worlds.i4seer.com/",
     "cta": "Explore Seer Worlds",
     "press": "/press/#seer-worlds",
-    "alt": "A white cliff city above blue trees and a sunlit sea, from the Distance cover artwork",
-    "width": 1920,
-    "height": 1080,
+    "alt": "A small black traveler floats above a cliff path beside a blue-leaved tree.",
+    "width": 1600,
+    "height": 900,
     "host": "worlds.i4seer.com",
     "cover": "/images/series/covers/seer-worlds.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "Distance"
+    "cover_width": 560,
+    "cover_height": 865,
+    "cover_title": "Distance",
+    "book_path": "/books/distance/",
+    "feature_line": "Some roads are held by law. Others wait for someone to walk them.",
+    "reader_groups": [
+      "Middle grade"
+    ],
+    "preview": "/images/series/previews/seer-worlds.webp",
+    "preview_width": 800,
+    "preview_height": 450
   },
   {
     "slug": "journey",
@@ -38,17 +46,17 @@
       "All books published",
       "Read in order"
     ],
-    "image": "/images/series/journey-20261130.webp",
+    "image": "/images/series/art/journey.webp",
     "website": "https://journey.i4seer.com/",
     "cta": "Explore the complete Journey",
     "press": "/press/#journey",
-    "alt": "A forest road at sunset beside a stone mile marker numbered 24",
+    "alt": "The late sun catches a winding forest road and its stone mile marker.",
     "width": 1600,
     "height": 1000,
     "host": "journey.i4seer.com",
     "cover": "/images/series/covers/journey.webp",
-    "cover_width": 400,
-    "cover_height": 640,
+    "cover_width": 560,
+    "cover_height": 896,
     "cover_title": "Mile Twenty-Four",
     "status": "complete",
     "book_count": 10,
@@ -56,7 +64,15 @@
     "series_links": {
       "kindle": "https://www.amazon.com/dp/B0HJB3JWBH?binding=kindle_edition",
       "paperback": "https://www.amazon.com/dp/B0HJB3JWBH?binding=paperback"
-    }
+    },
+    "book_path": "/books/mile-twenty-four/",
+    "feature_line": "The road did not end. Somebody just stopped drawing it.",
+    "reader_groups": [
+      "Middle grade"
+    ],
+    "preview": "/images/series/previews/journey.webp",
+    "preview_width": 800,
+    "preview_height": 500
   },
   {
     "slug": "seer-frights",
@@ -71,18 +87,26 @@
       "Fast chapters",
       "Creepy & funny"
     ],
-    "image": "/images/series/seer-frights-20261026.webp",
+    "image": "/images/series/art/seer-frights.webp",
     "website": "https://frights.i4seer.com/",
     "cta": "Enter Seer Frights",
     "press": "/press/#seer-frights",
-    "alt": "Lantern light among the dark trees of the swamp, from the current Seer Frights artwork",
-    "width": 1920,
-    "height": 1080,
+    "alt": "A light burns in a cabin over the dark water of a cypress swamp.",
+    "width": 1600,
+    "height": 900,
     "host": "frights.i4seer.com",
     "cover": "/images/series/covers/seer-frights.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "Don’t Go into the Swamp"
+    "cover_width": 560,
+    "cover_height": 864,
+    "cover_title": "Don’t Go into the Swamp",
+    "book_path": "/books/dont-go-into-the-swamp/",
+    "feature_line": "Every August, the swamp takes one.",
+    "reader_groups": [
+      "Middle grade"
+    ],
+    "preview": "/images/series/previews/seer-frights.webp",
+    "preview_width": 800,
+    "preview_height": 450
   },
   {
     "slug": "seer-fairies",
@@ -97,18 +121,27 @@
       "Dark folklore",
       "Field notes in every book"
     ],
-    "image": "/images/series/seer-fairies-20261031.webp",
+    "image": "/images/series/art/seer-fairies.webp",
     "website": "https://fairies.i4seer.com/",
     "cta": "Meet the Seer",
     "press": "/press/#seer-fairies",
-    "alt": "A black water horse stands in a mountain lake above a submerged church, from The Each-Uisge artwork",
+    "alt": "A black horse waits on the far side of a fence beside a winding lane.",
     "width": 1600,
     "height": 900,
     "host": "fairies.i4seer.com",
     "cover": "/images/series/covers/seer-fairies.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "The Each-Uisge"
+    "cover_width": 560,
+    "cover_height": 864,
+    "cover_title": "The Púca",
+    "book_path": "/books/the-puca/",
+    "feature_line": "Never take a ride from something with gold eyes.",
+    "reader_groups": [
+      "Middle grade",
+      "Teen & YA"
+    ],
+    "preview": "/images/series/previews/seer-fairies.webp",
+    "preview_width": 800,
+    "preview_height": 450
   },
   {
     "slug": "seer-stories",
@@ -125,16 +158,25 @@
     ],
     "website": "https://stories.i4seer.com/",
     "cta": "Discover Seer Stories",
-    "image": "/images/series/seer-stories-20261026.webp",
-    "alt": "A river runner in a wooden boat at a copper sunset, from The River Run cover artwork",
+    "image": "/images/series/art/seer-stories.webp",
+    "alt": "A man steers a wooden boat across the river toward a copper sunset.",
     "width": 1600,
     "height": 1000,
     "press": "/press/#seer-stories",
     "host": "stories.i4seer.com",
     "cover": "/images/series/covers/seer-stories.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "The River Run"
+    "cover_width": 560,
+    "cover_height": 896,
+    "cover_title": "The River Run",
+    "book_path": "/books/the-river-run/",
+    "feature_line": "Twenty-four cases went out. Twenty-three came back.",
+    "reader_groups": [
+      "Teen & YA",
+      "Adult"
+    ],
+    "preview": "/images/series/previews/seer-stories.webp",
+    "preview_width": 800,
+    "preview_height": 500
   },
   {
     "slug": "seer-warns",
@@ -149,18 +191,26 @@
       "One shared town",
       "Human consequences"
     ],
-    "image": "/images/series/seer-warns-20261026.webp",
+    "image": "/images/series/art/seer-warns.webp",
     "website": "https://warns.i4seer.com/",
     "cta": "Enter Harmon",
     "press": "/press/#seer-warns",
-    "alt": "Two plates and an unfinished document on a dark kitchen table, from The Good Father cover artwork",
-    "width": 1755,
-    "height": 896,
+    "alt": "A man sits alone in a lighted diner on a rain-darkened street in Harmon.",
+    "width": 1600,
+    "height": 900,
     "host": "warns.i4seer.com",
     "cover": "/images/series/covers/seer-warns.webp",
-    "cover_width": 400,
-    "cover_height": 640,
-    "cover_title": "The Good Father"
+    "cover_width": 560,
+    "cover_height": 865,
+    "cover_title": "The Good Father",
+    "book_path": "/books/the-good-father/",
+    "feature_line": "The winning is what makes you believe you can keep paying.",
+    "reader_groups": [
+      "Adult"
+    ],
+    "preview": "/images/series/previews/seer-warns.webp",
+    "preview_width": 800,
+    "preview_height": 450
   },
   {
     "slug": "seer-after-dark",
@@ -175,21 +225,30 @@
       "Read in any order",
       "Behind the Legend essays"
     ],
-    "image": "/images/series/seer-after-dark-20261215.webp",
+    "image": "/images/series/art/seer-after-dark.webp",
     "website": "https://afterdark.i4seer.com/",
     "cta": "Explore Seer After Dark",
     "press": "/press/#seer-after-dark",
-    "alt": "An orchard gate stands open beneath autumn trees at dusk, from The Dogman cover artwork",
-    "width": 1800,
-    "height": 1322,
+    "alt": "A beam of light crosses an orchard footbridge. A tall figure waits in the trees.",
+    "width": 1920,
+    "height": 1389,
     "host": "afterdark.i4seer.com",
     "cover": "/images/series/covers/seer-after-dark.webp",
-    "cover_width": 400,
-    "cover_height": 640,
+    "cover_width": 560,
+    "cover_height": 864,
     "cover_title": "The Dogman",
     "status": "unannounced",
     "publication_status": "unannounced",
-    "book_count": 10
+    "book_count": 10,
+    "book_path": "/books/dogman/",
+    "feature_line": "If anybody whistles down by the creek, don’t answer.",
+    "reader_groups": [
+      "Adult"
+    ],
+    "development_note": "The Van Meter Visitor and The Mothman are in development.",
+    "preview": "/images/series/previews/seer-after-dark.webp",
+    "preview_width": 800,
+    "preview_height": 579
   },
   {
     "slug": "let-it-in",
@@ -204,18 +263,26 @@
       "Alien contact & AI",
       "Seven connected novels"
     ],
-    "image": "/images/series/let-it-in-20261130.webp",
+    "image": "/images/series/art/let-it-in.webp",
     "website": "https://letitin.i4seer.com/",
     "cta": "Explore Let It In",
     "press": "/press/#let-it-in",
-    "alt": "An empty field where Alder High School should be, beneath a storm-dark sky, from the What We Asked For artwork",
+    "alt": "A flagpole and an empty field mark the site of Alder High under a storm-dark sky.",
     "width": 1511,
     "height": 1041,
     "host": "letitin.i4seer.com",
     "cover": "/images/series/covers/let-it-in.webp",
-    "cover_width": 400,
-    "cover_height": 640,
+    "cover_width": 560,
+    "cover_height": 896,
     "cover_title": "What We Asked For",
-    "status": "published"
+    "status": "published",
+    "book_path": "/books/what-we-asked-for/",
+    "feature_line": "The school came back. One classroom did not.",
+    "reader_groups": [
+      "Adult"
+    ],
+    "preview": "/images/series/previews/let-it-in.webp",
+    "preview_width": 800,
+    "preview_height": 551
   }
 ]

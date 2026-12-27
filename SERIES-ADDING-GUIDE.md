@@ -3,11 +3,11 @@
 Home, Series, Press, the publisher footer and shared cover collages use `data/series.json`.
 
 1. Add the series artwork and a current cover thumbnail to `images/series/`. Preserve cover proportions. Use existing `image`, `cover`, dimensions and alt fields as a guide.
-2. Add or edit the registry entry, including slug, name, category, audience, copy, artwork, cover title, official website and host. An optional `nav_name` controls its short label on this hub. Keep publication claims tied to confirmed information.
+2. Add or edit the registry entry, including slug, name, category, audience, copy, artwork, cover title, official website, host, book_path, feature_line and reader_groups. An optional `nav_name` controls its short label on this hub. Keep publication claims tied to confirmed information.
 3. Record artwork source and output hashes in `docs/artwork-sources.json`. For supported local projects, use `python scripts/refresh_series_artwork.py --series SLUG`. New projects need their source paths added to that refresher once. The normal build requires only this site's local assets.
 4. Install the publisher image dependency once: `python -m pip install -r requirements.txt`.
 5. Run `python scripts/build_site.py`, then `python scripts/verify_site.py`. The collage grows automatically to fit every registry entry, including a ninth collection.
-6. Preview the home, `/series/`, press page and both collage exports on a web server, then deploy **only SEERWEB** to update discovery across existing series sites.
+6. Preview the home, `/series/`, press page and both collage exports on a web server, then deploy **the I4SEER_WEB hub** to update discovery across existing series sites.
 
 The shared image and button on every series site open `https://i4seer.com/series/`. Do not add a version query to those image URLs in the series markup: they must stay stable so later hub updates require no series-site edit. Browser caching can briefly delay a changed image.
 
@@ -26,4 +26,4 @@ The After Dark destination is the owner's confirmed `https://afterdark.i4seer.co
 
 ## Reader order
 
-Keep the publisher registry and all desktop/mobile series menus in this owner-selected reader order: Worlds, Journey, Frights, Fairies, Stories, Warns, After Dark, Let It In. The home cover rows, series directory, publisher footer and shared collage follow the registry order.
+Keep the publisher registry and all desktop/mobile series menus in this owner-selected reader order: Worlds, Journey, Frights, Fairies, Stories, Warns, After Dark, Let It In. The featured-book sequence and home shelf, series directory, publisher footer and shared collage follow the registry order.

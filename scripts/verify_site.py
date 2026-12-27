@@ -48,19 +48,30 @@ for asset in json.loads((ROOT/'docs/artwork-sources.json').read_text()):
 series=json.loads((ROOT/'data/series.json').read_text(encoding='utf-8'))
 assert series and len(series)==len({s['website'] for s in series})==len({s['slug'] for s in series})
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-assert home.count('class="hero-cover"')==len(series)
-assert all(s['cover'] in home and s['cover_title'] in home for s in series)
+assert home.count('class="shelf-book"') == len(series)
 assert all(s['website']=='https://'+s['host']+'/' for s in series)
-for route in ['index.html','series/index.html','press/index.html']:
+feature = json.loads(re.search(r'<script type="application/json" id="feature-books">(.*?)</script>', home, re.S)[1])
+assert [f['title'] for f in feature] == [s['cover_title'] for s in series]
+assert [f['url'] for f in feature] == [s['website'].rstrip('/')+s['book_path'] for s in series]
+for s in series:
+    assert s['cover'] in home and s['image'] in home
+    assert home.count('class="shelf-book" href="'+s['website'].rstrip('/')+s['book_path']+'"') == 1
+for route, required in [('index.html','image'),('series/index.html','preview'),('press/index.html','image')]:
     raw=(ROOT/route).read_text(encoding='utf-8')
-    assert all(s['website'] in raw and s['image'] in raw for s in series)
+    assert all(s['website'] in raw and s[required] in raw for s in series)
     assert '/standalone/' not in raw and '/series/seer-fairies/' not in raw
+for s in series:
+    press = docs[ROOT/'press/index.html']
+    assert all(any(urlsplit(ref).path == s[key] for ref in press.links) for key in ('cover','image'))
+    assert s['reader_groups'] and s['slug'] in docs[ROOT/'series/index.html'].ids
+for policy in json.loads((ROOT/'data/legal-pages.json').read_text(encoding='utf-8')):
+    assert policy['body'] in (ROOT/policy['slug']/'index.html').read_text(encoding='utf-8')
 css=(ROOT/'style.css').read_text(encoding='utf-8')
 for url in re.findall(r"url\(['\"]?([^)'\"]+)",css):
     assert (ROOT/url.lstrip('/')).exists(),url
 assert len(docs)==13
 if ERRORS:print('\n'.join(ERRORS));sys.exit(1)
-print(f'PASS: {len(docs)} pages/redirects, {refs} local links and assets, {len(series)} series, {len(series)*2} current artwork exports, unique IDs, valid nesting, metadata and CSS assets.')
+print(f'PASS: {len(docs)} pages/redirects, {refs} local links and assets, {len(series)} series, {len(series)*3} current artwork exports, unique IDs, valid nesting, metadata and CSS assets.')
 
 # The shared image exports grow automatically with the publisher registry.
 collage=json.loads((ROOT/'docs/collection-collage.json').read_text(encoding='utf-8'))

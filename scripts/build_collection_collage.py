@@ -12,24 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def refresh_covers(root):
-    registry_path = root / 'data/series.json'
-    registry = json.loads(registry_path.read_text(encoding='utf-8'))
-    manifest_path = root / 'docs/artwork-sources.json'
-    records = json.loads(manifest_path.read_text(encoding='utf-8'))
-    for entry in registry:
-        record = next(item for item in records if item['series'] == entry['slug'] and item['kind'] == 'cover')
-        source = Path(record['source'])
-        target = root / entry['cover'].lstrip('/')
-        with Image.open(source) as original:
-            image = original.convert('RGB')
-            image.thumbnail((400, 640), Image.Resampling.LANCZOS)
-            image.save(target, 'WEBP', quality=88, method=6)
-            dimensions = list(image.size)
-        entry['cover_width'], entry['cover_height'] = dimensions
-        record.update(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                      sha256=hashlib.sha256(target.read_bytes()).hexdigest(), size=dimensions)
-    registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    manifest_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    from refresh_series_artwork import refresh
+    refresh(root=root, covers_only=True)
 
 
 def _lines(draw, value, font, width):
@@ -57,7 +41,7 @@ def build_collages(root=None):
         cell = (width - padding * 2 - gap * (columns - 1)) // columns
         cover_height = round(cell * 1.6)
         font = ImageFont.truetype(str(font_path), font_size)
-        canvas = Image.new('RGB', (width, 20), '#0b1821')
+        canvas = Image.new('RGB', (width, 20), '#192724')
         draw = ImageDraw.Draw(canvas)
         labels = [_lines(draw, entry['name'], font, cell) for entry in registry]
         line_height = round(font_size * 1.2)
@@ -65,7 +49,7 @@ def build_collages(root=None):
         row_height = cover_height + 20 + label_height
         rows = math.ceil(len(registry) / columns)
         height = padding * 2 + rows * row_height + (rows - 1) * gap
-        canvas = Image.new('RGB', (width, height), '#0b1821')
+        canvas = Image.new('RGB', (width, height), '#192724')
         draw = ImageDraw.Draw(canvas)
         sources = []
         for index, entry in enumerate(registry):
@@ -82,10 +66,10 @@ def build_collages(root=None):
                 image_y = y + cover_height - image.height
                 draw.rectangle((image_x + 5, image_y + 7, image_x + image.width + 5, image_y + image.height + 7), fill='#050e14')
                 canvas.paste(image, (image_x, image_y))
-                draw.rectangle((image_x, image_y, image_x + image.width - 1, image_y + image.height - 1), outline='#5b5549')
+                draw.rectangle((image_x, image_y, image_x + image.width - 1, image_y + image.height - 1), outline='#847358')
             label_y = y + cover_height + 18
             for line in labels[index]:
-                draw.text((x + cell / 2, label_y), line, font=font, fill='#f0dfbf', anchor='mt')
+                draw.text((x + cell / 2, label_y), line, font=font, fill='#f3ead9', anchor='mt')
                 label_y += line_height
             sources.append({'slug': entry['slug'], 'cover': entry['cover'], 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
         target = root / 'images/series' / filename

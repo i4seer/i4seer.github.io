@@ -15,7 +15,9 @@ The site is static and already includes its generated pages. The retained GitHub
 - `docs/artwork-sources.json`: exact current hero sources and asset hashes.
 - `docs/link-verification.json`: checked domains and the Fairies live-site caveat.
 
-The home hero shows one current cover from each of the eight collections, including Seer After Dark. After Dark publication details remain unannounced. Series illustrations and covers are exported from the latest local series websites, with content hashes on rendered asset URLs. Fonts are local EB Garamond files supplied with the book projects. Existing Plausible analytics, CNAME, hosting workflow, favicon, and security headers are retained.
+The homepage opens with *Distance*. Readers can switch the featured book or go straight to any of the eight book pages from the shelf. The collection directory filters by reading audience. The press room offers separate scene and cover downloads. The masthead uses the supplied Seer Press wordmark from `C:/SeerPress/assets`.
+
+Update the featured book path, title, feature line and reading audience in `data/series.json`. The illustration and jacket paths for each sibling website live in `scripts/refresh_series_artwork.py`. Run `python scripts/refresh_series_artwork.py` to import the current art from `C:/SeerPress_Web`, then rebuild and run the verifier. The normal build uses local hub artwork. The existing collage URLs serve the updated covers to all collection sites.
 
 Retired `/standalone/` and `/series/seer-fairies/` pages now redirect to Stories and Fairies. `/books/` continues to redirect to the collection directory. HTML redirects work on GitHub Pages; 301 rules are also retained in the Azure static hosting configuration. Redirect routes are excluded from the sitemap.
 
