@@ -72,7 +72,13 @@
     ],
     "preview": "/images/series/previews/journey.webp",
     "preview_width": 800,
-    "preview_height": 500
+    "preview_height": 500,
+    "series_complete": true,
+    "series_status": "complete",
+    "series_total": 10,
+    "series_concludes_with": 10,
+    "completion_confirmed_on": "2026-11-30",
+    "completion_summary": "Journey is complete. All ten novels are published."
   },
   {
     "slug": "seer-frights",

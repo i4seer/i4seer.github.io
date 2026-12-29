@@ -1,0 +1,36 @@
+{
+  "generated_on": "2026-12-29",
+  "method": "Built-in image generation",
+  "source": "C:\\Users\\Brian\\.codex\\generated_images\\01a179ea-192a-7b60-954d-daa9a1e0c49a\\exec-de0d9e15-10e5-46a2-9703-69ef8b9ae58d.png",
+  "source_sha256": "c5474edeb72c25e0f932ded25602b6cc03d462a12479cd0c55d97c357f0636c2",
+  "prompt": "docs/publisher-hero-prompt.txt",
+  "purpose": "One continuous landscape for the Seer Press homepage dark opening hero.",
+  "composition": "One painted river valley with shared perspective, lighting, weather and physically connected geography.",
+  "series_motifs": {
+    "seer-worlds": "Blue-leaved tree and glossy, featureless floating black Dot",
+    "journey": "Winding road and weathered stone mile marker",
+    "seer-frights": "Raised swamp cabin and warm lantern light",
+    "seer-fairies": "Black horse behind a pasture fence",
+    "seer-stories": "River, boathouse, wooden dock and moored rowing boat",
+    "seer-warns": "Warm-lit town diner with a seated figure",
+    "seer-after-dark": "Orchard footbridge and ambiguous distant shadow",
+    "let-it-in": "Red-brick school, flagpole and misty grounds"
+  },
+  "exports": [
+    {
+      "asset": "images/heroes/seer-press-world.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 407150,
+      "sha256": "1178b4335f7b654ba65ce8c4a861a70651a52c83df266a4c72038b10bb27297d"
+    },
+    {
+      "asset": "images/heroes/seer-press-world-small.webp",
+      "width": 1024,
+      "height": 512,
+      "bytes": 161186,
+      "sha256": "130a7471777d31238f87cf0c1192a8cb7db455a0f15c44c539fa69ac079d9200"
+    }
+  ],
+  "export_note": "Format and size exports only; the painting is not cropped, composited or retouched."
+}

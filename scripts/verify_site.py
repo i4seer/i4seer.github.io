@@ -50,17 +50,23 @@ assert series and len(series)==len({s['website'] for s in series})==len({s['slug
 home=(ROOT/'index.html').read_text(encoding='utf-8')
 assert home.count('class="shelf-book"') == len(series)
 assert all(s['website']=='https://'+s['host']+'/' for s in series)
-feature = json.loads(re.search(r'<script type="application/json" id="feature-books">(.*?)</script>', home, re.S)[1])
-assert [f['title'] for f in feature] == [s['cover_title'] for s in series]
-assert [f['url'] for f in feature] == [s['website'].rstrip('/')+s['book_path'] for s in series]
+assert 'id="publisher-title"' in home and 'Find the story' in home
+assert 'Featured book' not in home and 'feature-books' not in home
+assert 'data-collection-browser' in home and 'id="home-collections"' in home
+for label in ['All collections','Middle grade','Teen & YA','Adult']:
+    assert 'data-group="'+html.escape(label,quote=True)+'"' in home
+assert [m for m in re.findall(r'<article class="shelf-item" id="([^"]+)"',home)] == [s['slug'] for s in series]
 for s in series:
-    assert s['cover'] in home and s['image'] in home
+    assert s['cover'] in home
     assert home.count('class="shelf-book" href="'+s['website']+'"') == 1
-    item = re.search(r'<article class="shelf-item" id="'+re.escape(s['slug'])+r'">(.*?)</article>',home,re.S)[1]
+    item = re.search(r'<article class="shelf-item" id="'+re.escape(s['slug'])+r'"[^>]*>(.*?)</article>',home,re.S)[1]
     assert '<h3>'+html.escape(s['name'],quote=True)+'</h3>' in item
     assert 'class="shelf-series"' not in item
+    assert 'data-readers="'+html.escape('|'.join(s['reader_groups']),quote=True)+'"' in home
+    assert html.escape(s['tagline'],quote=True) in item
+    assert ('Complete series' in item) == bool(s.get('series_complete'))
     assert s['website'].rstrip('/')+s['book_path'] not in item
-for route, required in [('index.html','image'),('series/index.html','preview'),('press/index.html','image')]:
+for route, required in [('index.html','cover'),('series/index.html','preview'),('press/index.html','image')]:
     raw=(ROOT/route).read_text(encoding='utf-8')
     assert all(s['website'] in raw and s[required] in raw for s in series)
     assert '/standalone/' not in raw and '/series/seer-fairies/' not in raw

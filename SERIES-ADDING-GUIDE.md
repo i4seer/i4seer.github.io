@@ -26,4 +26,4 @@ The After Dark destination is the owner's confirmed `https://afterdark.i4seer.co
 
 ## Reader order
 
-Keep the publisher registry and all desktop/mobile series menus in this owner-selected reader order: Worlds, Journey, Frights, Fairies, Stories, Warns, After Dark, Let It In. The featured-book sequence and home shelf, series directory, publisher footer and shared collage follow the registry order.
+Keep the publisher registry and all desktop/mobile series menus in this owner-selected reader order: Worlds, Journey, Frights, Fairies, Stories, Warns, After Dark, Let It In. The publisher homepage collection grid, audience-filtered results, series directory, publisher footer and shared collage follow the registry order. The homepage introduces Seer Press; every collection card uses its first cover, series name, tagline, audience groups and completion flag.
