@@ -37,7 +37,7 @@ def update_family_navigation(root):
                     '>' + escape(item.get('nav_name') or names.get(item['slug']) or item.get('name', item['slug'].replace('-', ' ').title()).removeprefix('Seer ')) + '</a>' for item in collections)
     home_current = ' aria-current="true"' if current == 'publisher' else ''
     navigation = START + '<nav class="sp-family-nav" aria-label="Seer Press websites"><div class="sp-family-inner">' + \
-        f'<a class="sp-family-home" href="{HOME}"{home_current}>i4Seer Home</a>' + \
+        f'<a class="sp-family-home" href="{HOME}"{home_current}>Seer Press</a>' + \
         '<div class="sp-family-links">' + links + '</div>' + \
         '<details class="sp-family-mobile"><summary>Collections</summary><div class="sp-family-menu">' + \
         links + '</div></details></div></nav>' + END

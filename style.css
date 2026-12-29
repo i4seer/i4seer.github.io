@@ -72,6 +72,7 @@ body>.sp-family-nav .sp-family-inner {width:min(1392px,calc(100% - clamp(36px,8v
 .shelf-book img {width:100%;height:auto;box-shadow:1px 6px 11px #28241d26;transition:transform .18s;outline:1px solid #50413026}
 .shelf-book:hover img {transform:translateY(-4px)}
 .shelf-book h3 {font-size:clamp(1.03rem,1.43vw,1.47rem);letter-spacing:-.018em;line-height:1.07;margin:.85rem 0 .35rem}
+.shelf-status {display:block;margin-top:.35rem;font:600 .7rem/1.4 var(--sans);color:#68543c}
 .shelf-series {font:600 .7rem/1.4 var(--sans);color:#68543c;text-decoration:none}
 .shelf-series:hover {text-decoration:underline}
 .author-band {display:grid;grid-template-columns:1fr 1fr;background:#283f37;color:var(--cream)}

@@ -1,0 +1,308 @@
+{
+  "source": "C:/SeerPress_Web",
+  "updated_series": [
+    "seer-worlds",
+    "journey",
+    "seer-frights",
+    "seer-fairies",
+    "seer-stories",
+    "seer-warns",
+    "seer-after-dark",
+    "let-it-in"
+  ],
+  "assets": [
+    {
+      "series": "seer-worlds",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERWORLDS_WEB\\assets\\scenes\\distance.webp",
+      "asset": "images/series/art/seer-worlds.webp",
+      "source_sha256": "3d87a8535b1d8631f507962b7952ff91b60fe06f6699cb8f2d73285be892a1ef",
+      "sha256": "3d87a8535b1d8631f507962b7952ff91b60fe06f6699cb8f2d73285be892a1ef",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "series": "seer-worlds",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERWORLDS_WEB\\assets\\scenes\\distance.webp",
+      "asset": "images/series/previews/seer-worlds.webp",
+      "source_sha256": "3d87a8535b1d8631f507962b7952ff91b60fe06f6699cb8f2d73285be892a1ef",
+      "sha256": "2d406dfda3bbec52d61fad7d2d52ec9b63bc2f12ff09b2fe6cefccdc574113d3",
+      "size": [
+        800,
+        450
+      ]
+    },
+    {
+      "series": "seer-worlds",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERWORLDS_WEB\\assets\\covers\\distance.webp",
+      "asset": "images/series/covers/seer-worlds.webp",
+      "source_sha256": "3a3d34c4be695cff54a5bde404e450a732ff8df5b5ef53d976c323ca77d43814",
+      "sha256": "a9b3c0b8257e470b55528d0b1f1a6ab32c663f91bf8ed2767396ea4fe0ac76b9",
+      "size": [
+        560,
+        865
+      ]
+    },
+    {
+      "series": "journey",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERJOURNEYS_WEB\\assets\\hero-road.webp",
+      "asset": "images/series/art/journey.webp",
+      "source_sha256": "6883161ab4a23ba55ddc164c64433ce18a656e3b0a6cf19e078f80b0db035224",
+      "sha256": "6883161ab4a23ba55ddc164c64433ce18a656e3b0a6cf19e078f80b0db035224",
+      "size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "series": "journey",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERJOURNEYS_WEB\\assets\\hero-road.webp",
+      "asset": "images/series/previews/journey.webp",
+      "source_sha256": "6883161ab4a23ba55ddc164c64433ce18a656e3b0a6cf19e078f80b0db035224",
+      "sha256": "d5eac7c320b4c1760f6c928cb9878dcce8d18c5226662a3983f40424b4187e91",
+      "size": [
+        800,
+        500
+      ]
+    },
+    {
+      "series": "journey",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERJOURNEYS_WEB\\assets\\covers\\book01.webp",
+      "asset": "images/series/covers/journey.webp",
+      "source_sha256": "52165b77e83ca7632f223ab79b29cd56ece4ef5b230036e02d785c2ed7110598",
+      "sha256": "49600a7c12860a374742b73f2096ded23346652fb4cc7ee5aef58d063c360501",
+      "size": [
+        560,
+        865
+      ]
+    },
+    {
+      "series": "seer-frights",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERFRIGHTS_WEB\\images\\art-dont-go-into-the-swamp.webp",
+      "asset": "images/series/art/seer-frights.webp",
+      "source_sha256": "2cfb1b9546c00025fea14198ff22af3b13b5302614f58296f28e3dfb41e800b7",
+      "sha256": "2cfb1b9546c00025fea14198ff22af3b13b5302614f58296f28e3dfb41e800b7",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "series": "seer-frights",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERFRIGHTS_WEB\\images\\art-dont-go-into-the-swamp.webp",
+      "asset": "images/series/previews/seer-frights.webp",
+      "source_sha256": "2cfb1b9546c00025fea14198ff22af3b13b5302614f58296f28e3dfb41e800b7",
+      "sha256": "f3f00b2bdd8b6df7cafe0ec2aecf7703d4930e4aabb856cab794b0333f6deef4",
+      "size": [
+        800,
+        450
+      ]
+    },
+    {
+      "series": "seer-frights",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERFRIGHTS_WEB\\images\\cover-dont-go-into-the-swamp-front-web.webp",
+      "asset": "images/series/covers/seer-frights.webp",
+      "source_sha256": "9a4cc0a5113da6267439e732893c951dd03a52a5b17d8f5864de1ee5cc92bb60",
+      "sha256": "98dcc0214645592e36874d19f99582adba7f407eca96fae25a561c3127e24eb5",
+      "size": [
+        560,
+        864
+      ]
+    },
+    {
+      "series": "seer-fairies",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERFAIRIES_WEB\\assets\\scenes\\the-puca.webp",
+      "asset": "images/series/art/seer-fairies.webp",
+      "source_sha256": "dc6567ba306903ad15ea4cdf8d15100ed309afbf2a8a6c1f6cb10a6c203617c2",
+      "sha256": "dc6567ba306903ad15ea4cdf8d15100ed309afbf2a8a6c1f6cb10a6c203617c2",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "series": "seer-fairies",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERFAIRIES_WEB\\assets\\scenes\\the-puca.webp",
+      "asset": "images/series/previews/seer-fairies.webp",
+      "source_sha256": "dc6567ba306903ad15ea4cdf8d15100ed309afbf2a8a6c1f6cb10a6c203617c2",
+      "sha256": "7a4b3586729fbc905120c86e522292068fe476cad26cfefccd4f79263bf751b0",
+      "size": [
+        800,
+        450
+      ]
+    },
+    {
+      "series": "seer-fairies",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERFAIRIES_WEB\\assets\\covers\\the-puca.webp",
+      "asset": "images/series/covers/seer-fairies.webp",
+      "source_sha256": "ef1c9fd2b5de69421cdbff8d2a389da852ec96939e3ba0913253a4aed7cafa6e",
+      "sha256": "80375745c02b6b7ee12eb4e6188a8e9a02620777be85b274cb75eb25cc84ce8f",
+      "size": [
+        560,
+        864
+      ]
+    },
+    {
+      "series": "seer-stories",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERTheSeries_WEB\\assets\\hero-river.webp",
+      "asset": "images/series/art/seer-stories.webp",
+      "source_sha256": "17f5b8c45a6b82d7cfbe5efa07ce4a80f76c308c93c7ecf2fe5f2a018d4e2e40",
+      "sha256": "17f5b8c45a6b82d7cfbe5efa07ce4a80f76c308c93c7ecf2fe5f2a018d4e2e40",
+      "size": [
+        1600,
+        1000
+      ]
+    },
+    {
+      "series": "seer-stories",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERTheSeries_WEB\\assets\\hero-river.webp",
+      "asset": "images/series/previews/seer-stories.webp",
+      "source_sha256": "17f5b8c45a6b82d7cfbe5efa07ce4a80f76c308c93c7ecf2fe5f2a018d4e2e40",
+      "sha256": "84473d441c9675a631d156c0960ec10a9dc386f1aaf26d745731f614deb53097",
+      "size": [
+        800,
+        500
+      ]
+    },
+    {
+      "series": "seer-stories",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERTheSeries_WEB\\assets\\covers\\the-river-run.webp",
+      "asset": "images/series/covers/seer-stories.webp",
+      "source_sha256": "d144fee12a478237131d7eb4a39e4d20cd9c47425c212c54181fc9bc8bc2f744",
+      "sha256": "e55fe4280242333339f11443dd8c3af9d9f612e6497ce038cb58b6ee4e0b3f4e",
+      "size": [
+        560,
+        865
+      ]
+    },
+    {
+      "series": "seer-warns",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERWARNS_WEB\\images\\web\\scene-the-good-father.webp",
+      "asset": "images/series/art/seer-warns.webp",
+      "source_sha256": "b2e40b8cc222ac5ebc48480d56c89dfd069cccdbbd87c87860a32ae6c19f1915",
+      "sha256": "b2e40b8cc222ac5ebc48480d56c89dfd069cccdbbd87c87860a32ae6c19f1915",
+      "size": [
+        1600,
+        900
+      ]
+    },
+    {
+      "series": "seer-warns",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERWARNS_WEB\\images\\web\\scene-the-good-father.webp",
+      "asset": "images/series/previews/seer-warns.webp",
+      "source_sha256": "b2e40b8cc222ac5ebc48480d56c89dfd069cccdbbd87c87860a32ae6c19f1915",
+      "sha256": "37f4f25e1ca8fb1dcbb481908c998274c74416c4b96813d0d9203d75afb09eaf",
+      "size": [
+        800,
+        450
+      ]
+    },
+    {
+      "series": "seer-warns",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERWARNS_WEB\\images\\web\\cover-the-good-father-front.webp",
+      "asset": "images/series/covers/seer-warns.webp",
+      "source_sha256": "c4e0886f539470e8963f295629502718ef8e2033088a11362cf30e832c678bdf",
+      "sha256": "08677c456b4e7140eb45c0221b951b9e2576abb3ccab93bd64cb6f3679c414d6",
+      "size": [
+        560,
+        865
+      ]
+    },
+    {
+      "series": "seer-after-dark",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERAFTERDARK_WEB\\assets\\scenes\\the-dogman.webp",
+      "asset": "images/series/art/seer-after-dark.webp",
+      "source_sha256": "94c00b8775700e3449733747c88e009e0e6bf88bf8edde316159bb92720f5749",
+      "sha256": "3aecd4af7a02d7551bce4b93172b7a215612e42d2b843b3575f0c399f39f0f3c",
+      "size": [
+        1920,
+        1389
+      ]
+    },
+    {
+      "series": "seer-after-dark",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERAFTERDARK_WEB\\assets\\scenes\\the-dogman.webp",
+      "asset": "images/series/previews/seer-after-dark.webp",
+      "source_sha256": "94c00b8775700e3449733747c88e009e0e6bf88bf8edde316159bb92720f5749",
+      "sha256": "be5915a1b0694c09a3071b8555126caf3b5fc375e85be9ae70bc0eed2d0d3ef1",
+      "size": [
+        800,
+        579
+      ]
+    },
+    {
+      "series": "seer-after-dark",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERAFTERDARK_WEB\\assets\\covers\\the-dogman.webp",
+      "asset": "images/series/covers/seer-after-dark.webp",
+      "source_sha256": "006514f55bde4b52c027172ccc1946ad91fd564389dfa53d946cff1fec6053b6",
+      "sha256": "13602b1c40a27d986daf9d28269018050908f51b498e1772c56a9021ac7d1c44",
+      "size": [
+        560,
+        864
+      ]
+    },
+    {
+      "series": "let-it-in",
+      "kind": "art",
+      "source": "C:\\SeerPress_Web\\SEERLETITIN_WEB\\assets\\scenes\\what-we-asked-for.webp",
+      "asset": "images/series/art/let-it-in.webp",
+      "source_sha256": "d4ffadc4ba50a65530610bcc381e9257cf6e3d4e72591cfd2819a5af5e7aedc6",
+      "sha256": "d4ffadc4ba50a65530610bcc381e9257cf6e3d4e72591cfd2819a5af5e7aedc6",
+      "size": [
+        1511,
+        1041
+      ]
+    },
+    {
+      "series": "let-it-in",
+      "kind": "preview",
+      "source": "C:\\SeerPress_Web\\SEERLETITIN_WEB\\assets\\scenes\\what-we-asked-for.webp",
+      "asset": "images/series/previews/let-it-in.webp",
+      "source_sha256": "d4ffadc4ba50a65530610bcc381e9257cf6e3d4e72591cfd2819a5af5e7aedc6",
+      "sha256": "5b379b6d0c9b3869cfd84e1c5012b3bf8712c6578d2c1b126a1949c62837fe57",
+      "size": [
+        800,
+        551
+      ]
+    },
+    {
+      "series": "let-it-in",
+      "kind": "cover",
+      "source": "C:\\SeerPress_Web\\SEERLETITIN_WEB\\assets\\covers\\what-we-asked-for.webp",
+      "asset": "images/series/covers/let-it-in.webp",
+      "source_sha256": "9f7fe0f9335eaf89aedcdbf14912d2c55da183a156ab5b4c6b3c051aa624c805",
+      "sha256": "a1fa947990c60e663659688106073105c8402de6cb7e099871f02e0f821ebd81",
+      "size": [
+        560,
+        865
+      ]
+    }
+  ],
+  "collages": [
+    "images/series/collections-collage.webp",
+    "images/series/collections-collage-mobile.webp"
+  ],
+  "reader_copy_and_links_preserved": true
+}

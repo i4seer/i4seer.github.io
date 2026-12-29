@@ -38,7 +38,14 @@ def verify():
         root = ROOT.parent / folder
         config = json.loads((root / 'data/seer-discovery.json').read_text(encoding='utf-8'))
         assert config['current'] == slug
+        suffix = '?v=' + config['collage_revision'] if config.get('collage_revision') else ''
+        assert not suffix or re.fullmatch(r'[0-9a-f]{12}', config['collage_revision'])
+        expected_image, expected_phone = IMAGE + suffix, PHONE + suffix
         assert (root / 'assets/seer-collections/collections.css').read_bytes() == (ROOT / 'assets/collection-feature.css').read_bytes()
+        new_tab_pages = set()
+        if slug == 'seer-after-dark':
+            books = json.loads((root / 'data/books.json').read_text(encoding='utf-8'))
+            new_tab_pages = {f'books/{book["slug"]}/index.html' for book in books if book.get('external_links_new_tab')}
         count = 0
         for directory, folders, names in os.walk(root):
             folders[:] = [name for name in folders if not name.startswith('.') and name not in {'__pycache__', 'node_modules'}]
@@ -67,11 +74,14 @@ def verify():
                     section = re.search(r'<section\b[^>]*class="seer-discovery sc-collage[^"]*"[^>]*>.*?</section>', raw, re.S)[0]
                     parsed_section = Document()
                     parsed_section.feed(section)
-                    assert len(parsed_section.images) == 1 and parsed_section.images[0]['src'] == IMAGE, path
-                    assert PHONE in section and all(item['href'] == DIRECTORY for item in parsed_section.links), path
-                    assert all('target' not in item for item in parsed_section.links), path
+                    assert len(parsed_section.images) == 1 and parsed_section.images[0]['src'] == expected_image, path
+                    assert expected_phone in section and all(item['href'] == DIRECTORY for item in parsed_section.links), path
+                    if relative in new_tab_pages:
+                        assert all(item.get('target') == '_blank' and 'noopener' in item.get('rel', '') for item in parsed_section.links), path
+                    else:
+                        assert all('target' not in item for item in parsed_section.links), path
                     assert 'sc-card' not in section and 'collections. Many' not in section, path
-                    assert '?v=' not in section, path
+                    assert expected_image in section and expected_phone in section, path
                     count += 1
                 footer = re.search(r'<footer\b.*?</footer>', raw, re.S)
                 if footer:

@@ -9,11 +9,11 @@ Home, Series, Press, the publisher footer and shared cover collages use `data/se
 5. Run `python scripts/build_site.py`, then `python scripts/verify_site.py`. The collage grows automatically to fit every registry entry, including a ninth collection.
 6. Preview the home, `/series/`, press page and both collage exports on a web server, then deploy **the I4SEER_WEB hub** to update discovery across existing series sites.
 
-The shared image and button on every series site open `https://i4seer.com/series/`. Do not add a version query to those image URLs in the series markup: they must stay stable so later hub updates require no series-site edit. Browser caching can briefly delay a changed image.
+The shared image and button on every series site open `https://i4seer.com/series/`. The image filenames stay stable so later hub updates require no series-site edit. The installer adds the current collage revision as a query parameter during a refresh to bypass older cached requests. An older revision query still loads the same publisher-hosted file after cache expiry. See `docs/shared-discovery.md` for deployment order and local-preview behavior.
 
 ## First rollout and template changes
 
-Deploy the publisher before deploying the eight series sites for this first rollout. To install or change the shared section itself, run `python scripts/sync_collection_sites.py` from SEERWEB, then `python scripts/verify_collection_sites.py`, and deploy affected sites. Use `--site SLUG` to install it into one supported local project. Each site can refresh its installed markup with `python scripts/update_collections.py`; existing native builders also apply it.
+Deploy the publisher before deploying the eight series sites for this first rollout. To install or change the shared section itself, run `python scripts/sync_collection_sites.py` from I4SEER_WEB, then `python scripts/verify_collection_sites.py`, and deploy affected sites. Use `--site SLUG` to install it into one supported local project. Each site can refresh its installed markup with `python scripts/update_collections.py`; existing native builders also apply it.
 
 The installer does not copy the publisher cover images or collection registry into series sites. `data/seer-discovery.json` identifies only the local theme and placement. Older `data/seer-collections.json` snapshots and local card images are retained for compatibility with artwork tools, but no longer drive these discovery sections.
 

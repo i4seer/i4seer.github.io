@@ -1,52 +1,53 @@
 {
   "source": "data/series.json",
   "collections": 8,
+  "revision": "6af05bf5e486",
   "assets": [
     {
       "asset": "images/series/collections-collage.webp",
       "width": 1600,
       "height": 1398,
-      "sha256": "56fc657f47f1e3f502da68f0b0459f1dbe8504fdf22a3608ed383c572dc0066d",
+      "sha256": "b4766f37fe39f249c52e21f54488c669eef70981baa2e753a42ca5a1d489334d",
       "covers": [
         {
           "slug": "seer-worlds",
           "cover": "/images/series/covers/seer-worlds.webp",
-          "sha256": "df8a506ef6ec5eb7a3fabcc4b0422bac06353a90435af7f912f602e8cd286dfe"
+          "sha256": "a9b3c0b8257e470b55528d0b1f1a6ab32c663f91bf8ed2767396ea4fe0ac76b9"
         },
         {
           "slug": "journey",
           "cover": "/images/series/covers/journey.webp",
-          "sha256": "0ffff64a37aee9d6d5d163b42faaad3344cc074c761659fa949c5aa05d24a923"
+          "sha256": "49600a7c12860a374742b73f2096ded23346652fb4cc7ee5aef58d063c360501"
         },
         {
           "slug": "seer-frights",
           "cover": "/images/series/covers/seer-frights.webp",
-          "sha256": "8804a1b12c35de117672be280d5ce1226d619b07a5581ec7f34793f0d090927b"
+          "sha256": "98dcc0214645592e36874d19f99582adba7f407eca96fae25a561c3127e24eb5"
         },
         {
           "slug": "seer-fairies",
           "cover": "/images/series/covers/seer-fairies.webp",
-          "sha256": "cab305e9224eac52fe8aebfcb6caf25e88aeb326f84fca08a220898861df9a9a"
+          "sha256": "80375745c02b6b7ee12eb4e6188a8e9a02620777be85b274cb75eb25cc84ce8f"
         },
         {
           "slug": "seer-stories",
           "cover": "/images/series/covers/seer-stories.webp",
-          "sha256": "035a8b2b859c94f95c8d2214508deb1dc98cd3ffefc369a8449dbb8bba78e8de"
+          "sha256": "e55fe4280242333339f11443dd8c3af9d9f612e6497ce038cb58b6ee4e0b3f4e"
         },
         {
           "slug": "seer-warns",
           "cover": "/images/series/covers/seer-warns.webp",
-          "sha256": "ee85b59f4d597ad044e0d7a7621edf8dbd8e1b7824e509ef8ab54f1ecb646074"
+          "sha256": "08677c456b4e7140eb45c0221b951b9e2576abb3ccab93bd64cb6f3679c414d6"
         },
         {
           "slug": "seer-after-dark",
           "cover": "/images/series/covers/seer-after-dark.webp",
-          "sha256": "9abab1ab501a790528c39b31680ff2db469a1de3a31985f63458fd3cbc70906e"
+          "sha256": "13602b1c40a27d986daf9d28269018050908f51b498e1772c56a9021ac7d1c44"
         },
         {
           "slug": "let-it-in",
           "cover": "/images/series/covers/let-it-in.webp",
-          "sha256": "9721ef3ac4067b7484bd566e075eea807169f5e5f702b9686844caa955e1d174"
+          "sha256": "a1fa947990c60e663659688106073105c8402de6cb7e099871f02e0f821ebd81"
         }
       ]
     },
@@ -54,47 +55,47 @@
       "asset": "images/series/collections-collage-mobile.webp",
       "width": 800,
       "height": 834,
-      "sha256": "b4ced1c58d7391720c28535df432c6c414cb977087a05f249460b2fe6226c2c9",
+      "sha256": "dad867abe8aaebda121f274648384f6925f446e966780ad2d964f4d5734bdb27",
       "covers": [
         {
           "slug": "seer-worlds",
           "cover": "/images/series/covers/seer-worlds.webp",
-          "sha256": "df8a506ef6ec5eb7a3fabcc4b0422bac06353a90435af7f912f602e8cd286dfe"
+          "sha256": "a9b3c0b8257e470b55528d0b1f1a6ab32c663f91bf8ed2767396ea4fe0ac76b9"
         },
         {
           "slug": "journey",
           "cover": "/images/series/covers/journey.webp",
-          "sha256": "0ffff64a37aee9d6d5d163b42faaad3344cc074c761659fa949c5aa05d24a923"
+          "sha256": "49600a7c12860a374742b73f2096ded23346652fb4cc7ee5aef58d063c360501"
         },
         {
           "slug": "seer-frights",
           "cover": "/images/series/covers/seer-frights.webp",
-          "sha256": "8804a1b12c35de117672be280d5ce1226d619b07a5581ec7f34793f0d090927b"
+          "sha256": "98dcc0214645592e36874d19f99582adba7f407eca96fae25a561c3127e24eb5"
         },
         {
           "slug": "seer-fairies",
           "cover": "/images/series/covers/seer-fairies.webp",
-          "sha256": "cab305e9224eac52fe8aebfcb6caf25e88aeb326f84fca08a220898861df9a9a"
+          "sha256": "80375745c02b6b7ee12eb4e6188a8e9a02620777be85b274cb75eb25cc84ce8f"
         },
         {
           "slug": "seer-stories",
           "cover": "/images/series/covers/seer-stories.webp",
-          "sha256": "035a8b2b859c94f95c8d2214508deb1dc98cd3ffefc369a8449dbb8bba78e8de"
+          "sha256": "e55fe4280242333339f11443dd8c3af9d9f612e6497ce038cb58b6ee4e0b3f4e"
         },
         {
           "slug": "seer-warns",
           "cover": "/images/series/covers/seer-warns.webp",
-          "sha256": "ee85b59f4d597ad044e0d7a7621edf8dbd8e1b7824e509ef8ab54f1ecb646074"
+          "sha256": "08677c456b4e7140eb45c0221b951b9e2576abb3ccab93bd64cb6f3679c414d6"
         },
         {
           "slug": "seer-after-dark",
           "cover": "/images/series/covers/seer-after-dark.webp",
-          "sha256": "9abab1ab501a790528c39b31680ff2db469a1de3a31985f63458fd3cbc70906e"
+          "sha256": "13602b1c40a27d986daf9d28269018050908f51b498e1772c56a9021ac7d1c44"
         },
         {
           "slug": "let-it-in",
           "cover": "/images/series/covers/let-it-in.webp",
-          "sha256": "9721ef3ac4067b7484bd566e075eea807169f5e5f702b9686844caa955e1d174"
+          "sha256": "a1fa947990c60e663659688106073105c8402de6cb7e099871f02e0f821ebd81"
         }
       ]
     }

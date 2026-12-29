@@ -56,7 +56,7 @@
     "host": "journey.i4seer.com",
     "cover": "/images/series/covers/journey.webp",
     "cover_width": 560,
-    "cover_height": 896,
+    "cover_height": 865,
     "cover_title": "Mile Twenty-Four",
     "status": "complete",
     "book_count": 10,
@@ -166,7 +166,7 @@
     "host": "stories.i4seer.com",
     "cover": "/images/series/covers/seer-stories.webp",
     "cover_width": 560,
-    "cover_height": 896,
+    "cover_height": 865,
     "cover_title": "The River Run",
     "book_path": "/books/the-river-run/",
     "feature_line": "Twenty-four cases went out. Twenty-three came back.",
@@ -256,12 +256,12 @@
     "category": "Adult science fiction horror",
     "audience": "Adult",
     "tagline": "The school came back. One classroom did not.",
-    "description": "The companies brought jobs, better homes, and technology that made life in Alder easier. Then a school disappears, a familiar face conceals someone else, and ordinary families discover what their trust has made possible. Seven connected science fiction horror novels follow the crossing between worlds and its consequences.",
+    "description": "The companies brought jobs, better homes, and technology that made life in Alder easier. Then a school disappears, a familiar face conceals someone else, and ordinary families discover what their trust has made possible. The complete seven-book science fiction horror series follows the crossing between worlds and its consequences. All seven novels are published.",
     "readerHook": "For readers drawn to alien contact, AI-driven manipulation, and family suspense.",
     "highlights": [
+      "Complete seven-book series",
       "Read in order",
-      "Alien contact & AI",
-      "Seven connected novels"
+      "Alien contact & AI"
     ],
     "image": "/images/series/art/let-it-in.webp",
     "website": "https://letitin.i4seer.com/",
@@ -273,7 +273,7 @@
     "host": "letitin.i4seer.com",
     "cover": "/images/series/covers/let-it-in.webp",
     "cover_width": 560,
-    "cover_height": 896,
+    "cover_height": 865,
     "cover_title": "What We Asked For",
     "status": "published",
     "book_path": "/books/what-we-asked-for/",
@@ -283,6 +283,13 @@
     ],
     "preview": "/images/series/previews/let-it-in.webp",
     "preview_width": 800,
-    "preview_height": 551
+    "preview_height": 551,
+    "series_status": "complete",
+    "series_complete": true,
+    "series_total": 7,
+    "series_concludes_with": 7,
+    "completion_confirmed_on": "2026-12-29",
+    "development_note": "Complete series · All seven novels are published. The World They Kept is the seventh and final novel.",
+    "completion_summary": "Let It In is complete. All seven novels are published, concluding with The World They Kept."
   }
 ]

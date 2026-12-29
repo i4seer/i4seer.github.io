@@ -2,7 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
-import hashlib,json,re,sys
+import hashlib,json,re,sys,html
 ROOT=Path(__file__).resolve().parents[1];ERRORS=[]
 class Document(HTMLParser):
     def __init__(self):super().__init__();self.ids=[];self.links=[];self.h1=0;self.images=[];self.canonicals=[];self.stack=[];self.nesting=[]
@@ -55,7 +55,11 @@ assert [f['title'] for f in feature] == [s['cover_title'] for s in series]
 assert [f['url'] for f in feature] == [s['website'].rstrip('/')+s['book_path'] for s in series]
 for s in series:
     assert s['cover'] in home and s['image'] in home
-    assert home.count('class="shelf-book" href="'+s['website'].rstrip('/')+s['book_path']+'"') == 1
+    assert home.count('class="shelf-book" href="'+s['website']+'"') == 1
+    item = re.search(r'<article class="shelf-item" id="'+re.escape(s['slug'])+r'">(.*?)</article>',home,re.S)[1]
+    assert '<h3>'+html.escape(s['name'],quote=True)+'</h3>' in item
+    assert 'class="shelf-series"' not in item
+    assert s['website'].rstrip('/')+s['book_path'] not in item
 for route, required in [('index.html','image'),('series/index.html','preview'),('press/index.html','image')]:
     raw=(ROOT/route).read_text(encoding='utf-8')
     assert all(s['website'] in raw and s[required] in raw for s in series)

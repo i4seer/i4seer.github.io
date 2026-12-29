@@ -15,7 +15,7 @@ The site is static and already includes its generated pages. The retained GitHub
 - `docs/artwork-sources.json`: exact current hero sources and asset hashes.
 - `docs/link-verification.json`: checked domains and the Fairies live-site caveat.
 
-The homepage opens with *Distance*. Readers can switch the featured book or go straight to any of the eight book pages from the shelf. The collection directory filters by reading audience. The press room offers separate scene and cover downloads. The masthead uses the supplied Seer Press wordmark from `C:/SeerPress/assets`.
+The homepage opens with *Distance*. Readers can switch the featured book above the shelf. The shelf pairs each first-book cover with its series name; both the cover and label open that series homepage, in reader-age order. The collection directory filters by reading audience. The press room offers separate scene and cover downloads. The masthead uses the supplied Seer Press wordmark from `C:/SeerPress/assets`.
 
 Update the featured book path, title, feature line and reading audience in `data/series.json`. The illustration and jacket paths for each sibling website live in `scripts/refresh_series_artwork.py`. Run `python scripts/refresh_series_artwork.py` to import the current art from `C:/SeerPress_Web`, then rebuild and run the verifier. The normal build uses local hub artwork. The existing collage URLs serve the updated covers to all collection sites.
 
@@ -90,3 +90,13 @@ See `docs/after-dark-integration.json` for local checks and artwork records.
 The current discovery implementation supersedes the older card-grid and local directory instructions below. `scripts/build_site.py` generates both collage image exports from `data/series.json`, using local cover thumbnails. `scripts/build_collection_collage.py --refresh-covers` optionally refreshes those thumbnails from their recorded local sources. Collage rows grow with the registry; no fixed collection count is required.
 
 For this first rollout, deploy **SEERWEB first**, then the eight series sites. The new shared image URLs must exist on i4Seer before the series pages use them. For later collections, rebuild and deploy only the hub to update these discovery images and the central directory. Browsers may briefly retain the previous image while their cache refreshes. No site deployment, Git or DNS action is performed by these scripts.
+
+
+## Current artwork refresh — December 29, 2026
+
+This publisher website is now `C:/SeerPress_Web/I4SEER_WEB`. Refresh the eight series websites first, then run `python scripts/refresh_series_artwork.py --sites C:/SeerPress_Web` followed by `python scripts/build_site.py` and `python scripts/verify_site.py`. This imports current covers, scenes and previews, and regenerates both stable collection collages. Keep the reader-age series order. The normal hub build uses local saved artwork.
+
+
+## Let It In — complete
+
+The author confirmed all seven novels are published on December 29, 2026. The World They Kept is the concluding novel. The shelf badge, featured-book category, collection entry and press copy use `series_complete` and the completed-series registry description. The shelf still links to series homepages in reader-age order.

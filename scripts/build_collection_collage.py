@@ -77,7 +77,8 @@ def build_collages(root=None):
         canvas.save(target, 'WEBP', quality=91, method=6)
         records.append({'asset': target.relative_to(root).as_posix(), 'width': width, 'height': height,
                         'sha256': hashlib.sha256(target.read_bytes()).hexdigest(), 'covers': sources})
-    (root / 'docs/collection-collage.json').write_text(json.dumps({'source': 'data/series.json', 'collections': len(registry), 'assets': records}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    revision = hashlib.sha256(''.join(item['sha256'] for item in records).encode('ascii')).hexdigest()[:12]
+    (root / 'docs/collection-collage.json').write_text(json.dumps({'source': 'data/series.json', 'collections': len(registry), 'revision': revision, 'assets': records}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'Generated two shared collages from {len(registry)} collection covers.')
 
 

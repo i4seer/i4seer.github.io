@@ -86,7 +86,7 @@ def art(s, large=False):
 
 
 def feature_record(s):
-    return {'title':s['cover_title'], 'series':s['name'], 'category':s['category'], 'pitch':s['feature_line'],
+    return {'title':s['cover_title'], 'series':s['name'], 'category':s['category'] + (' · Complete series' if s.get('series_complete') else ''), 'pitch':s['feature_line'],
             'url':book_link(s), 'image':version(s['image']), 'srcset':f'{version(s["preview"])} {s["preview_width"]}w, {version(s["image"])} {s["width"]}w',
             'width':s['width'], 'height':s['height'], 'alt':s['alt']}
 
@@ -106,13 +106,14 @@ def home_feature():
 def shelf():
     items=[]
     for s in SERIES:
-        items.append(f'''<article class="shelf-item" id="{s['slug']}"><a class="shelf-book" href="{book_link(s)}">{cover(s)}<h3>{e(s['cover_title'])}</h3></a><a class="shelf-series" href="{s['website']}">{e(s['name'])} <span aria-hidden="true">↗</span></a></article>''')
+        completion = '<span class="shelf-status">Complete series</span>' if s.get('series_complete') else ''
+        items.append(f'''<article class="shelf-item" id="{s['slug']}"><a class="shelf-book" href="{s['website']}" aria-label="Explore {e(s['name'])}">{cover(s)}<h3>{e(s['name'])}</h3>{completion}</a></article>''')
     return f'''<section class="section shelf-section" id="series"><div class="shell"><div class="section-heading"><div><h2>On the shelf</h2></div><a class="text-link" href="/series/">Browse all collections <span aria-hidden="true">→</span></a></div><div class="shelf-grid">{''.join(items)}</div></div></section>'''
 
 
 def card(s, mode):
     title = e(s['name'])
-    meta = f'<p class="kicker">{e(s["category"])}</p>'
+    meta = f'<p class="kicker">{e(s["category"])}' + (' · Complete series' if s.get('series_complete') else '') + '</p>'
     if mode=='press':
         return f'''<article class="press-entry" id="{s["slug"]}"><div class="press-thumb">{art(s)}</div><div>{meta}<h3>{title}</h3><p>{e(s["cover_title"])}</p><div class="dl-links"><a href="{version(s["image"])}" download="{s["slug"]}-art.webp" aria-label="Download {title} artwork">Artwork ↓</a><a href="{version(s["cover"])}" download="{s["slug"]}-cover.webp" aria-label="Download the cover of {e(s["cover_title"])}">Cover ↓</a><a href="{s["website"]}">Series site ↗</a></div></div></article>'''
     status = s.get('development_note','')
@@ -135,6 +136,7 @@ def hero(eyebrow,title,description):
 
 AUTHOR='''<article class="author-note"><p class="eyebrow">In the author’s words</p><h2>About the author</h2><p>I write the kind of books I enjoy — full of wonder, big questions, and just enough answers to keep the pages turning.</p><p>When I’m not writing, I’m usually reading, walking, or staring at the sky, letting a new idea take shape.</p><p>I live with too many books, not enough shelves, and a strong policy of leaving the hall light on.</p><p>Thanks for joining the journey. There’s always more to see.</p><p class="signature">B. Carter</p></article>'''
 BOILERPLATE=f'Seer Press is the independent publishing imprint of Institute for Seer LLC. Its original fiction spans fantasy, adventure, dark folklore, supernatural and psychological horror, science fiction horror, mystery, and suspense. Written by B. Carter, its collections include {SERIES_NAMES}. Each has a dedicated website with current books, publication news, and available editions.'
+BOILERPLATE += ''.join(' ' + s['completion_summary'] for s in SERIES if s.get('completion_summary'))
 BIO='B. Carter writes fiction full of wonder, big questions, and just enough answers to keep the pages turning. The Seer Press catalog includes fantasy, adventure, dark folklore, science fiction horror, mystery, and suspense.'
 
 
