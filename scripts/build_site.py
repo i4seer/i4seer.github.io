@@ -2,6 +2,7 @@
 import hashlib
 import html
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def brand():
 
 def header(active):
     links = []
-    for link,label in [('/','Home'),('/series/','Collections'),('/about/','About'),('/press/','Press room')]:
+    for link,label in [('/','Home'),('/series/','Collections'),('/the-seer/','The Seer'),('/about/','About'),('/press/','Press room')]:
         current = ' aria-current="page"' if active==link else ''
         links.append(f'<a href="{link}"{current}>{label}</a>')
     return f'''<header class="site-header"><div class="shell header-inner">{brand()}
@@ -49,12 +50,12 @@ def header(active):
 def footer():
     collections = ''.join(f'<a href="{s["website"]}">{e(s["name"])}</a>' for s in SERIES)
     policies = ''.join(f'<a href="/{url}/">{label}</a>' for url,label in [('privacy','Privacy'),('terms','Terms'),('cookie-policy','Cookies'),('affiliate-disclosure','Affiliate disclosure'),('do-not-sell','Do not sell or share')])
-    return f'''<footer class="footer"><div class="shell footer-grid"><div>{brand()}<p>An independent fiction imprint of<br>Institute for Seer LLC.</p></div><div><h2>Our collections</h2><div class="footer-series">{collections}</div></div><div><h2>Seer Press</h2><a href="/about/#author">B. Carter</a><a href="/press/">Press room</a><a href="/press/#review-copies">Review copies &amp; rights</a><a href="mailto:seer@i4seer.com">seer@i4seer.com</a></div></div><div class="shell footer-meta"><span>© 2026 Institute for Seer LLC</span><nav aria-label="Policies">{policies}</nav></div></footer>'''
+    return f'''<footer class="footer"><div class="shell footer-grid"><div>{brand()}<p>An independent fiction imprint of<br>Institute for Seer LLC.</p></div><div><h2>Our collections</h2><div class="footer-series">{collections}</div></div><div><h2>Seer Press</h2><a href="/about/#author">B. Carter</a><a href="/the-seer/">The Seer</a><a href="/press/">Press room</a><a href="/press/#review-copies">Review copies &amp; rights</a><a href="mailto:seer@i4seer.com">seer@i4seer.com</a></div></div><div class="shell footer-meta"><span>© 2026 Institute for Seer LLC</span><nav aria-label="Policies">{policies}</nav></div></footer>'''
 
 
 def page(route,title,description,content,active='',extra_class='',noindex=False):
     canonical = BASE+route
-    social = BASE+version('/images/series/collections-collage.webp')
+    social = BASE+version('/images/heroes/seer-press-world.webp' if route=='/the-seer/' else '/images/series/collections-collage.webp')
     schema = {'@context':'https://schema.org','@type':'Organization','name':'Seer Press','legalName':'Institute for Seer LLC',
               'url':BASE+'/','logo':BASE+version('/images/seer-press-lockup.png'),'email':'seer@i4seer.com'}
     structured = '<script type="application/ld+json">'+json.dumps(schema)+'</script>' if route=='/' else ''
@@ -146,7 +147,8 @@ def hero(eyebrow,title,description):
 AUTHOR='''<article class="author-note"><p class="eyebrow">In the author’s words</p><h2 id="about-author-title">B. Carter</h2><p class="author-lede">I write the kind of books I enjoy — full of wonder, big questions, and just enough answers to keep the pages turning.</p><p>When I’m not writing, I’m usually reading, walking, or staring at the sky, letting a new idea take shape.</p><p>I live with too many books, not enough shelves, and a strong policy of leaving the hall light on.</p><p>Thanks for joining the journey. There’s always more to see.</p><p class="signature">B. Carter</p></article>'''
 BOILERPLATE=f'Seer Press is the independent publishing imprint of Institute for Seer LLC. Its original fiction spans fantasy, adventure, dark folklore, supernatural and psychological horror, science fiction horror, mystery, and suspense. Written by B. Carter, its collections include {SERIES_NAMES}. Each has a dedicated website with current books, publication news, and available editions.'
 BOILERPLATE += ''.join(' ' + s['completion_summary'] for s in SERIES if s.get('completion_summary'))
-BIO='B. Carter writes fiction full of wonder, big questions, and just enough answers to keep the pages turning. The Seer Press catalog includes fantasy, adventure, dark folklore, science fiction horror, mystery, and suspense.'
+BIO='\n\n'.join(html.unescape(p) for p in re.findall(r'<p(?: class="author-lede")?>(.*?)</p>',AUTHOR,re.S))
+BIO_HTML=''.join('<p>'+e(p)+'</p>' for p in BIO.split('\n\n'))
 
 
 def home_page():
@@ -188,16 +190,45 @@ def about_page():
     page('/about/','About Seer Press & B. Carter','Meet Seer Press and B. Carter. Find fantasy, adventure, folklore, mystery, suspense and horror across eight collections for younger readers through adults.',intro+reasons+collections+author+invitation+contact,'/about/','about-page')
 
 
+def the_seer_page():
+    roles = {
+        'seer-worlds': ('Question the ordinary.', 'The Dot arrives in worlds shaped by a rule everyone else has learned to accept. Its patient, literal questions make those assumptions visible—and open the way to a larger mystery.'),
+        'journey': ('See beyond the map.', 'Sam Calder follows roads beyond the known map. Discovery becomes responsibility as he learns to understand, maintain, and share the connections between people and places.'),
+        'seer-frights': ('Notice the first wrong thing.', 'An ordinary place has a dangerous rule. A child notices what adults have overlooked, and a familiar object, a shortcut, or a friendly invitation becomes something to question.'),
+        'seer-fairies': ('Remember the old agreement.', 'The compact-keeper follows bargains that still bind a world which has forgotten their rules. Recognizing what lives beside us is the beginning of understanding what it asks.'),
+        'seer-stories': ('Read the detail that matters.', 'A letter, a record, a practiced skill: small details reveal what appearances conceal. Looking closely can uncover a truth, and carrying that truth brings responsibilities of its own.'),
+        'seer-warns': ('Hear the shape of what is coming.', 'A stranger names the shape of a coming loss. The warning makes the choice legible. Acting on it remains the responsibility of the person who heard it.'),
+        'seer-after-dark': ('Listen to the witness.', 'Accounts of strange encounters are kept rather than explained away. Each witness preserves the detail that changed a familiar place, while the histories behind the legends offer another way to look.'),
+        'let-it-in': ('Look beyond reassurance.', 'Help brings practical benefits and unfamiliar intentions. Ordinary families have to see who is shaping their choices—and what their trust has made possible.'),
+    }
+    cards = []
+    for s in SERIES:
+        heading, copy = roles.get(s['slug'], ('A different way of seeing.', s['readerHook']))
+        picture = art(s).replace('alt="' + e(s['alt']) + '"', 'alt="Artwork from ' + e(s['name']) + '"')
+        audience = ' · '.join(s['reader_groups'])
+        cards.append(f'''<article class="seer-collection" id="{s['slug']}"><a class="seer-collection-art" href="{s['website']}" aria-label="Explore {e(s['name'])}">{picture}</a><p class="kicker">{e(audience)}</p><h3>{e(s['name'])}</h3><p class="seer-role">{e(heading)}</p><p>{e(copy)}</p><a class="text-link" href="{s['website']}">Explore the collection <span aria-hidden="true">↗</span></a></article>''')
+    landscape = version('/images/heroes/seer-press-world.webp')
+    small = version('/images/heroes/seer-press-world-small.webp')
+    opening = f'''<section class="seer-opening" aria-labelledby="seer-title"><div class="shell seer-opening-layout"><div><p class="kicker">The thread across Seer Press</p><h1 id="seer-title">The Seer.</h1><p class="seer-lede">Look closer. A world, a rule, a warning—everything changes when someone begins to see.</p><a class="btn" href="#seer-collections">Across the collections <span aria-hidden="true">↓</span></a></div><figure class="seer-opening-art"><img src="{landscape}" srcset="{small} 1024w, {landscape} 1774w" sizes="(max-width:760px) 100vw, 55vw" width="1774" height="887" alt="A winding road connects a twilight river town, swamp cabin, black horse, orchard bridge and misty school. A glossy black Dot floats beside a blue-leaved tree." fetchpriority="high" decoding="async"><figcaption>Different places. Different lives. A reason to look again.</figcaption></figure></div></section>'''
+    jumps = '<nav class="page-jump shell" aria-label="Explore The Seer"><a href="#the-idea">The idea</a><a href="#seeing-and-choosing">Seeing &amp; choosing</a><a href="#seer-collections">Across the collections</a></nav>'
+    idea = '''<section class="section" id="the-idea" aria-labelledby="seer-idea-title"><div class="shell split-copy"><div><p class="kicker">The question beneath the stories</p><h2 id="seer-idea-title">Seeing is where<br>the story begins.</h2></div><div class="prose"><p>Across Seer Press, the Seer gives a name to a shared impulse: notice what others pass by, question what has become ordinary, and face what that knowledge asks of you.</p><p>That impulse takes different forms: a traveler asking simple questions, a keeper remembering old bargains, a calm stranger with an unwelcome warning. It also lives in careful work, witness, and the moment a familiar explanation stops being enough.</p><p>Each collection has its own characters and rules. What connects them here is the act of seeing—and the choices it makes possible.</p></div></div></section>'''
+    principles = '''<section class="section paper" id="seeing-and-choosing" aria-labelledby="seer-choice-title"><div class="shell"><div class="section-heading"><div><p class="kicker">From attention to action</p><h2 id="seer-choice-title">What follows the seeing?</h2></div><p>Knowing changes the choice. It does not make the choice for you.</p></div><div class="seer-principles"><article><span aria-hidden="true">01</span><h3>Notice.</h3><p>A strange detail. An accepted rule. A familiar face that no longer feels familiar. The first movement is attention.</p></article><article><span aria-hidden="true">02</span><h3>Understand.</h3><p>An encounter gives a name to something a character has not yet understood—or has been trying to put aside.</p></article><article><span aria-hidden="true">03</span><h3>Choose.</h3><p>The person who can see must still decide what to ask, whom to believe, and what to do. The story lives in that response.</p></article></div></div></section>'''
+    collections = f'''<section class="section" id="seer-collections" aria-labelledby="seer-collections-title"><div class="shell"><div class="section-heading"><div><p class="kicker">Different ways of seeing</p><h2 id="seer-collections-title">One question.<br>Many kinds of story.</h2></div><p>Explore the collections from younger readers through adults, each with its own way of making the familiar new.</p></div><div class="seer-collection-grid">{''.join(cards)}</div></div></section>'''
+    closing = '''<section class="about-invitation" aria-labelledby="seer-begin-title"><div class="shell"><p class="kicker">Follow your curiosity</p><h2 id="seer-begin-title">What will you notice first?</h2><p>Choose a world, a road, a mystery, or something darker. Every collection offers a place to begin.</p><a class="btn" href="/series/">Find your next collection <span aria-hidden="true">→</span></a></div></section>'''
+    page('/the-seer/','The Seer','Explore the idea of the Seer across all eight Seer Press collections: curiosity, forgotten rules, warnings, witnesses, and the choices that follow seeing clearly.',opening+jumps+idea+principles+collections+closing,'/the-seer/','seer-page')
+
+
 build_collages(ROOT)
 home_page()
 directory_page()
+the_seer_page()
 about_page()
 
 press = hero('For reviewers & booksellers','The press room','Series artwork, book covers, publisher background, and contacts for review copies, interviews, and rights.')
 press += '''<nav class="page-jump shell" aria-label="Press resources"><a href="#series-artwork">Art &amp; covers</a><a href="#publisher">Publisher</a><a href="#author-bio">Author</a><a href="#review-copies">Contact</a></nav>'''
 press += '<section class="section" id="series-artwork"><div class="shell"><div class="section-heading"><div><p class="kicker">Press downloads</p><h2>Artwork &amp; jackets</h2></div><p>WebP files. Please credit series artwork to Seer Press.</p></div>'+grid('press')+'</div></section>'
 press += '''<section class="section paper" id="publisher"><div class="shell split-copy"><div><p class="kicker">Publisher background</p><h2>Seer Press</h2></div><div class="prose"><p>'''+e(BOILERPLATE)+'''</p><a class="text-link" href="/press/seer-press-background.txt" download>Download publisher &amp; author background ↓</a></div></div></section>
-<section class="section" id="author-bio"><div class="shell split-copy"><div><p class="kicker">Author background</p><h2>B. Carter</h2></div><div class="prose"><p>'''+e(BIO)+'''</p><a class="text-link" href="/about/#author">Read the author’s note →</a></div></div></section>
+<section class="section" id="author-bio"><div class="shell split-copy"><div><p class="kicker">Author background</p><h2>B. Carter</h2></div><div class="prose">'''+BIO_HTML+'''<a class="text-link" href="/about/#author">Read the author’s note →</a></div></div></section>
 <section class="section paper"><div class="shell split-copy"><h2>Names &amp; credits</h2><div class="prose"><p><strong>Seer Press</strong> is the imprint. <strong>Institute for Seer LLC</strong> is the legal entity. <strong>i4Seer</strong> uses a lowercase i, numeral 4, and capitalized Seer.</p><p>The collections are '''+e(SERIES_NAMES)+'''. Please credit series artwork to Seer Press.</p></div></div></section>
 <section class="ink-band" id="review-copies"><div class="shell"><div><p class="kicker">Review copies, interviews &amp; rights</p><h2>Contact the press</h2><p>Include the title or series, your outlet, and any deadline.</p></div><a class="btn" href="mailto:seer@i4seer.com">seer@i4seer.com ↗</a></div></section>'''
 page('/press/','Press room','Download book covers and series artwork and contact Seer Press for review copies or rights.',press,'/press/')

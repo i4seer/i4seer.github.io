@@ -79,7 +79,7 @@ for policy in json.loads((ROOT/'data/legal-pages.json').read_text(encoding='utf-
 css=(ROOT/'style.css').read_text(encoding='utf-8')
 for url in re.findall(r"url\(['\"]?([^)'\"]+)",css):
     assert (ROOT/url.lstrip('/')).exists(),url
-assert len(docs)==13
+assert len(docs)==14
 if ERRORS:print('\n'.join(ERRORS));sys.exit(1)
 print(f'PASS: {len(docs)} pages/redirects, {refs} local links and assets, {len(series)} series, {len(series)*3} current artwork exports, unique IDs, valid nesting, metadata and CSS assets.')
 

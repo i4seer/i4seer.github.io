@@ -293,3 +293,40 @@ body>.sp-family-nav .sp-family-inner {width:min(1392px,calc(100% - clamp(36px,8v
   .footer .brand img {width:180px}
 }
 @media(prefers-reduced-motion:reduce) {*,*:before,*:after {scroll-behavior:auto!important;transition:none!important}}
+
+.seer-opening {background:radial-gradient(ellipse at 85% 65%,#31473c,transparent 65%),var(--forest);color:var(--cream)}
+.seer-opening-layout {display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(30px,6vw,90px);padding-block:clamp(42px,5vw,76px)}
+.seer-opening .kicker {color:var(--amber)}
+.seer-opening h1 {font-size:clamp(4.2rem,7vw,7rem);font-weight:400;margin:13px 0 22px}
+.seer-lede {max-width:33ch;font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.4;color:#e2e8da}
+.seer-opening .btn {margin-top:26px}
+.seer-opening-art {min-width:0}
+.seer-opening-art img {width:100%;height:auto;border:1px solid #d5bb8c55;box-shadow:0 14px 30px #0003}
+.seer-opening-art figcaption {margin-top:14px;color:#c8d1bf;font:400 .72rem/1.5 var(--sans)}
+.seer-principles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.seer-principles article {border-top:1px solid #a9a997;padding-top:18px}
+.seer-principles span {color:var(--rust);font-size:1.1rem}
+.seer-principles h3 {font-size:clamp(1.9rem,2.7vw,2.7rem);margin:10px 0 14px}
+.seer-principles p {font-size:1.09rem;color:var(--body)}
+.seer-collection-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 28px}
+.seer-collection {min-width:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+.seer-collection-art {display:block;overflow:hidden;margin-bottom:20px}
+.seer-collection-art img {width:100%;height:auto;aspect-ratio:1.8;object-fit:cover}
+.seer-collection h3 {font-size:clamp(1.7rem,2.2vw,2.25rem);margin:9px 0 16px}
+.seer-collection .seer-role {color:var(--rust);font-size:1.15rem;line-height:1.3}
+.seer-collection p:not(.kicker):not(.seer-role) {font-size:1.04rem;line-height:1.5;color:var(--body)}
+.seer-collection .text-link {font-size:.75rem;margin-top:19px}
+@media(max-width:1080px) {.seer-collection-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px) {
+  .seer-opening-layout {grid-template-columns:1fr;gap:30px;padding-block:36px}
+  .seer-opening h1 {font-size:4.5rem}
+  .seer-lede {max-width:48ch}
+  .seer-opening-art {max-width:620px}
+  .seer-principles {grid-template-columns:1fr;gap:28px}
+  .seer-principles h3 {font-size:2rem}
+}
+@media(max-width:560px) {
+  .seer-collection-grid {grid-template-columns:1fr;gap:34px}
+  .seer-collection-art img {aspect-ratio:2.2}
+  .seer-collection h3 {font-size:2rem}
+}
